@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia: Triagem de Leads com Claude Cowork</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --surface-2: #1e1e1e;
+      --border: #2a2a2a;
+      --accent: #d97706;
+      --accent-light: #f59e0b;
+      --text: #e8e8e8;
+      --text-muted: #888;
+      --text-dim: #555;
+      --hot: #ef4444;
+      --warm: #f59e0b;
+      --cold: #60a5fa;
+      --green: #22c55e;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    a { color: var(--accent-light); text-decoration: none; }
+
+    /* ── HEADER ── */
+    .hero {
+      background: linear-gradient(135deg, #111 0%, #1a1200 50%, #111 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(217,119,6,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(217,119,6,0.15);
+      border: 1px solid rgba(217,119,6,0.3);
+      color: var(--accent-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      max-width: 680px;
+      margin: 0 auto 16px;
+    }
+
+    .hero h1 span { color: var(--accent-light); }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 500px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .hero-meta-item .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .entrega-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-label h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .section h3 {
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .section > p, .section > .lead {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+
+    /* ── FLOW DIAGRAM ── */
+    .flow {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 480px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .flow-step-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: rgba(217,119,6,0.15);
+      border: 1px solid rgba(217,119,6,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .flow-step-text { font-size: 14px; font-weight: 500; }
+    .flow-step-sub { font-size: 12px; color: var(--text-muted); }
+
+    .flow-arrow {
+      font-size: 18px;
+      color: var(--text-dim);
+      padding: 4px 0;
+    }
+
+    .flow-highlight {
+      border-color: rgba(34,197,94,0.35);
+      background: rgba(34,197,94,0.06);
+    }
+
+    .flow-highlight .flow-step-icon {
+      background: rgba(34,197,94,0.15);
+      border-color: rgba(34,197,94,0.3);
+    }
+
+    /* ── BADGES HOT/MORNO/FRIO ── */
+    .tag-hot  { color: var(--hot);  background: rgba(239,68,68,0.1);  border: 1px solid rgba(239,68,68,0.25);  }
+    .tag-warm { color: var(--warm); background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); }
+    .tag-cold { color: var(--cold); background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.25); }
+
+    .tags { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tag {
+      font-size: 12px; font-weight: 700;
+      padding: 4px 12px; border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── CRITERIA CARDS ── */
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .criteria-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .criteria-card .card-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .criteria-card .card-header span {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .criteria-card ul {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+
+    .criteria-card ul li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .criteria-card ul li::before {
+      content: '—';
+      position: absolute; left: 0;
+      color: var(--text-dim);
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-block {
+      background: #0a0a0a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .code-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-block-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .copy-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .code-block pre {
+      padding: 20px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #c9d1d9;
+      font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .code-block pre .placeholder {
+      color: var(--accent-light);
+      font-style: italic;
+    }
+
+    /* ── STEPS ── */
+    .steps { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      color: var(--accent-light);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-content h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .step-content p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .step-content .step-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ── WORKFLOW TABLE ── */
+    .workflow-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .workflow-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .workflow-num {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+    }
+
+    .workflow-info h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .workflow-info p  { font-size: 13px; color: var(--text-muted); margin: 0 0 6px; }
+
+    .workflow-tools {
+      display: flex; flex-wrap: wrap; gap: 5px;
+    }
+
+    .tool-chip {
+      font-size: 11px; font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .workflow-timing {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .workflow-timing .when {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-light);
+      white-space: nowrap;
+    }
+
+    .workflow-timing .save {
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    /* ── CALLOUT ── */
+    .callout {
+      background: rgba(217,119,6,0.08);
+      border: 1px solid rgba(217,119,6,0.2);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+    .callout-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--accent-light); }
+    .callout-text p  { font-size: 13px; color: var(--text-muted); margin: 0; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .footer-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #000;
+      margin: 0 auto 14px;
+    }
+
+    .footer h4 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .footer p  { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+
+    .footer-links {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;
+    }
+
+    .footer-link {
+      font-size: 13px; font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: border-color 0.2s;
+    }
+
+    .footer-link:hover { border-color: var(--accent); color: var(--accent-light); }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin: 40px 0 0;
+    }
+
+    .toc h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .toc-list li a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .toc-list li a:hover { color: var(--accent-light); }
+
+    .toc-list li a .toc-num {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 560px) {
+      .workflow-card { grid-template-columns: 36px 1fr; }
+      .workflow-timing { grid-column: 2; margin-top: -4px; text-align: left; }
+      .criteria-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">🎯 Material exclusivo — comentou "LEADS"</div>
+    <h1>Como qualificar <span>100% dos seus leads</span> automaticamente com Claude Cowork</h1>
+    <p>Passo a passo completo em português. Sem TI. Sem código. Sem lead esquecido na fila.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><div class="dot"></div> 4 entregas</div>
+      <div class="hero-meta-item"><div class="dot"></div> Prompts prontos para copiar</div>
+      <div class="hero-meta-item"><div class="dot"></div> 5 workflows essenciais</div>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="container">
+    <div class="toc">
+      <h3>O que está neste guia</h3>
+      <ul class="toc-list">
+        <li><a href="#fluxo"><span class="toc-num">1</span> O fluxo completo de triagem de leads</a></li>
+        <li><a href="#criterios"><span class="toc-num">2</span> Critérios de qualificação + prompt pronto</a></li>
+        <li><a href="#conexao"><span class="toc-num">3</span> Como conectar HubSpot + Claude Cowork</a></li>
+        <li><a href="#workflows"><span class="toc-num">4</span> Os 5 workflows que toda PME deve ativar primeiro</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ENTREGA 1 — FLUXO -->
+  <div class="container">
+    <div class="section" id="fluxo">
+      <div class="section-label">
+        <div class="entrega-num">1</div>
+        <h2>Entrega — Fluxo de Triagem</h2>
+      </div>
+      <h3>O caminho do lead, do formulário até a sua decisão</h3>
+      <p>É assim que o Claude Cowork processa cada lead novo no HubSpot — sem você abrir uma aba.</p>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-step-icon">📋</div>
+          <div>
+            <div class="flow-step-text">Lead entra no formulário ou CRM</div>
+            <div class="flow-step-sub">Site, landing page, LinkedIn, indicação</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">
+          <div class="flow-step-icon">🔍</div>
+          <div>
+            <div class="flow-step-text">Claude lê os dados do lead</div>
+            <div class="flow-step-sub">Nome, empresa, cargo, segmento, histórico no HubSpot</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">
+          <div class="flow-step-icon">🏷️</div>
+          <div>
+            <div class="flow-step-text">Classifica: HOT / MORNO / FRIO</div>
+            <div class="flow-step-sub">Baseado nos critérios que você configurou</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">
+          <div class="flow-step-icon">📝</div>
+          <div>
+            <div class="flow-step-text">Gera resumo de 3 linhas</div>
+            <div class="flow-step-sub">Quem é, o que quer, próximo passo sugerido</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">
+          <div class="flow-step-icon">📬</div>
+          <div>
+            <div class="flow-step-text">Você recebe o briefing</div>
+            <div class="flow-step-sub">E-mail, notificação ou direto no HubSpot</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step flow-highlight">
+          <div class="flow-step-icon">✅</div>
+          <div>
+            <div class="flow-step-text">Você aprova a próxima ação</div>
+            <div class="flow-step-sub">Claude não faz nada sem o seu ok</div>
+          </div>
+        </div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-step">
+          <div class="flow-step-icon">🔄</div>
+          <div>
+            <div class="flow-step-text">Claude atualiza o HubSpot e sugere follow-up</div>
+            <div class="flow-step-sub">Tudo registrado, sem trabalho manual</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 20px;">
+        <div class="callout-icon">⚡</div>
+        <div class="callout-text">
+          <h4>Regra de ouro do Claude Cowork</h4>
+          <p>Nada sai sem a sua aprovação. Claude não envia e-mail, não altera registro, não agenda reunião sem você confirmar. Você tem controle total — sem monitorar cada ação.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTREGA 2 — CRITÉRIOS -->
+  <div class="container">
+    <div class="section" id="criterios">
+      <div class="section-label">
+        <div class="entrega-num">2</div>
+        <h2>Entrega — Critérios de Qualificação</h2>
+      </div>
+      <h3>Sua régua de qualificação — copie, adapte e cole</h3>
+      <p>Esses são os critérios que configuro no Claude antes de ele começar a classificar. A lógica é simples: você define o que é um bom cliente, Claude aplica em 100% dos leads sem exceção.</p>
+
+      <div class="tags">
+        <span class="tag tag-hot">🔴 HOT</span>
+        <span class="tag tag-warm">🟡 MORNO</span>
+        <span class="tag tag-cold">🔵 FRIO</span>
+      </div>
+
+      <div class="criteria-grid">
+        <div class="criteria-card">
+          <div class="card-header">
+            <span class="tag tag-hot">🔴 HOT</span>
+          </div>
+          <ul>
+            <li>Empresa com mais de [X] funcionários</li>
+            <li>Segmento ideal que você definir</li>
+            <li>Urgência imediata ou até 30 dias</li>
+            <li>Já teve contato anterior</li>
+          </ul>
+        </div>
+        <div class="criteria-card">
+          <div class="card-header">
+            <span class="tag tag-warm">🟡 MORNO</span>
+          </div>
+          <ul>
+            <li>Empresa entre [Y] e [X] funcionários</li>
+            <li>Segmento secundário que atende</li>
+            <li>Prazo de 30 a 90 dias</li>
+            <li>Fit bom, orçamento não informado</li>
+          </ul>
+        </div>
+        <div class="criteria-card">
+          <div class="card-header">
+            <span class="tag tag-cold">🔵 FRIO</span>
+          </div>
+          <ul>
+            <li>Empresa pequena para o ticket mínimo</li>
+            <li>Segmento fora do foco</li>
+            <li>Prazo acima de 90 dias ou indefinido</li>
+            <li>Formulário incompleto (&lt; 3 campos)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-label">Prompt de Qualificação — Cole no Claude Cowork</span>
+          <span class="copy-hint">adapte os campos em laranja</span>
+        </div>
+        <pre>Quando um novo lead entrar no HubSpot, analise os campos disponíveis
+e classifique como HOT, MORNO ou FRIO seguindo os critérios abaixo:
+
+HOT — classifique assim se qualquer um destes for verdadeiro:
+- Empresa com mais de <span class="placeholder">[X funcionários]</span>
+- Segmento: <span class="placeholder">[seu segmento ideal — ex: clínicas, escritórios, e-commerce]</span>
+- Urgência declarada como imediata ou prazo até 30 dias
+- Histórico de contato anterior com a empresa
+
+MORNO — classifique assim se qualquer um destes for verdadeiro:
+- Empresa entre <span class="placeholder">[Y]</span> e <span class="placeholder">[X]</span> funcionários
+- Segmento secundário: <span class="placeholder">[segmentos que também atende]</span>
+- Prazo declarado entre 30 e 90 dias
+- Bom fit de segmento, mas sem orçamento informado
+
+FRIO — classifique assim se qualquer um destes for verdadeiro:
+- Empresa pequena demais para o ticket mínimo de <span class="placeholder">[R$ valor]</span>
+- Segmento fora do foco atual
+- Sem prazo definido ou prazo acima de 90 dias
+- Formulário incompleto (menos de 3 campos preenchidos)
+
+Após classificar, escreva um resumo em 3 linhas:
+1. Quem é: cargo + empresa + segmento
+2. O que quer: dor ou objetivo declarado
+3. Próximo passo: ligar hoje / enviar material / colocar em nurturing</pre>
+      </div>
+
+      <div class="callout">
+        <div class="callout-icon">🛠️</div>
+        <div class="callout-text">
+          <h4>Como adaptar para o seu negócio</h4>
+          <p>Troque o tamanho de empresa pelo que define seu cliente ideal. Adicione o ticket mínimo como critério de corte. Inclua região se você atende só localmente. Adicione a fonte do lead (LinkedIn, Google Ads, indicação) para priorizar por canal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTREGA 3 — CONEXÃO -->
+  <div class="container">
+    <div class="section" id="conexao">
+      <div class="section-label">
+        <div class="entrega-num">3</div>
+        <h2>Entrega — Conexão HubSpot + Claude Cowork</h2>
+      </div>
+      <h3>Do zero ao fluxo rodando em menos de 40 minutos</h3>
+      <p>Sem TI. Sem código. Só seguir os passos abaixo.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h4>Acesse o Claude Cowork</h4>
+            <p>Entre em claude.ai com sua conta Business ou Team. Clique em "Cowork" no menu lateral. Se não aparecer, acesse Configurações → Integrações.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h4>Conecte o HubSpot (1 clique)</h4>
+            <p>Clique em "Adicionar integração" → selecione HubSpot → autorize o acesso. Claude pede permissão de leitura e escrita nos contatos e deals. Nenhuma linha de código.</p>
+            <span class="step-badge">✓ 1 clique, nativo</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h4>Ative o workflow de triagem</h4>
+            <p>Na aba "Workflows" → selecione "Triagem de leads" entre os 15 fluxos pré-configurados. Clique em Ativar.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h4>Cole seu prompt de qualificação</h4>
+            <p>No campo "Instruções para o Claude", cole o prompt da Entrega 2 (já adaptado para o seu negócio).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <h4>Configure as notificações</h4>
+            <p>Escolha como quer receber os resumos: e-mail diário (todos os leads do dia de uma vez), notificação em tempo real (cada lead novo) ou comentário direto no HubSpot.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <h4>Teste com um lead fictício</h4>
+            <p>Crie um contato de teste no HubSpot com dados reais do seu cliente ideal. Veja se o Claude classifica corretamente e ajuste o prompt se precisar. Depois é só ligar o fluxo.</p>
+            <span class="step-badge">✓ Pronto para rodar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTREGA 4 — WORKFLOWS -->
+  <div class="container">
+    <div class="section" id="workflows">
+      <div class="section-label">
+        <div class="entrega-num">4</div>
+        <h2>Entrega — Os 5 Workflows Essenciais para PME</h2>
+      </div>
+      <h3>Ative nesta ordem. Cada um libera tempo para o próximo.</h3>
+      <p>Todos disponíveis nativamente no Claude Cowork. Sem programação. Sem TI. Com prompts prontos para copiar.</p>
+
+      <div class="workflow-list">
+
+        <div class="workflow-card">
+          <div class="workflow-num">🎯</div>
+          <div class="workflow-info">
+            <h4>Triagem e qualificação de leads</h4>
+            <p>Classifica todo lead novo com seus critérios e te manda resumo antes de você abrir o CRM.</p>
+            <div class="workflow-tools">
+              <span class="tool-chip">HubSpot</span>
+              <span class="tool-chip">Gmail</span>
+            </div>
+          </div>
+          <div class="workflow-timing">
+            <div class="when">Semana 1 — Primeiro</div>
+            <div class="save">1–2h/dia economizadas</div>
+          </div>
+        </div>
+
+        <div class="workflow-card">
+          <div class="workflow-num">💰</div>
+          <div class="workflow-info">
+            <h4>Chase de faturas em aberto</h4>
+            <p>Identifica faturas vencidas, redige e-mail de cobrança personalizado por cliente e aguarda sua aprovação antes de enviar.</p>
+            <div class="workflow-tools">
+              <span class="tool-chip">QuickBooks</span>
+              <span class="tool-chip">Gmail</span>
+            </div>
+            <div class="code-block" style="margin: 12px 0 0;">
+              <div class="code-block-header">
+                <span class="code-block-label">Prompt base</span>
+              </div>
+              <pre style="font-size: 12px; padding: 14px;">Todo dia às 8h, verifique faturas com vencimento há mais de <span class="placeholder">[X dias]</span>.
+Para cada uma, redija e-mail de cobrança no tom <span class="placeholder">[amigável / firme]</span>.
+Inclua: valor, data de vencimento e link de pagamento.
+Não envie nada. Apresente os rascunhos para minha aprovação.</pre>
+            </div>
+          </div>
+          <div class="workflow-timing">
+            <div class="when">Semana 1</div>
+            <div class="save">Financeiro manual eliminado</div>
+          </div>
+        </div>
+
+        <div class="workflow-card">
+          <div class="workflow-num">☀️</div>
+          <div class="workflow-info">
+            <h4>Briefing diário da operação</h4>
+            <p>Todo dia às 7h30, Claude lê seus e-mails prioritários, verifica sua agenda e te manda o briefing do dia com o que precisa de atenção.</p>
+            <div class="workflow-tools">
+              <span class="tool-chip">Gmail</span>
+              <span class="tool-chip">Google Agenda</span>
+              <span class="tool-chip">Microsoft 365</span>
+            </div>
+            <div class="code-block" style="margin: 12px 0 0;">
+              <div class="code-block-header">
+                <span class="code-block-label">Prompt base</span>
+              </div>
+              <pre style="font-size: 12px; padding: 14px;">Todo dia às 7h30, leia minha caixa de entrada das últimas 16h.
+Identifique: (1) e-mails que precisam de resposta urgente,
+(2) e-mails que são só informação, (3) e-mails que posso ignorar.
+Leia minha agenda e liste os compromissos do dia.
+Me mande: prioridades, e-mails urgentes com resumo de 2 linhas,
+e o que posso delegar ou ignorar.</pre>
+            </div>
+          </div>
+          <div class="workflow-timing">
+            <div class="when">Semana 1</div>
+            <div class="save">30–45min/dia economizadas</div>
+          </div>
+        </div>
+
+        <div class="workflow-card">
+          <div class="workflow-num">📄</div>
+          <div class="workflow-info">
+            <h4>Triagem de contratos</h4>
+            <p>Quando um contrato chega para assinatura, Claude lê e te apresenta um resumo: o que você está assinando, cláusulas de atenção, prazo e valor — antes de você abrir o documento.</p>
+            <div class="workflow-tools">
+              <span class="tool-chip">DocuSign</span>
+              <span class="tool-chip">Google Drive</span>
+            </div>
+          </div>
+          <div class="workflow-timing">
+            <div class="when">Semana 2</div>
+            <div class="save">Leitura completa eliminada</div>
+          </div>
+        </div>
+
+        <div class="workflow-card">
+          <div class="workflow-num">📣</div>
+          <div class="workflow-info">
+            <h4>Lançamento de campanha de marketing</h4>
+            <p>Você descreve a campanha. Claude cria os textos, organiza os assets no Drive e te apresenta tudo para aprovação antes de qualquer publicação.</p>
+            <div class="workflow-tools">
+              <span class="tool-chip">Canva</span>
+              <span class="tool-chip">Google Drive</span>
+            </div>
+          </div>
+          <div class="workflow-timing">
+            <div class="when">Semana 2–3</div>
+            <div class="save">Brief e copies sem agência</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout" style="margin-top: 28px;">
+        <div class="callout-icon">🔒</div>
+        <div class="callout-text">
+          <h4>Instrução permanente — cole em cada workflow</h4>
+          <p>Configure isso no início de qualquer fluxo para garantir controle total sem monitorar cada ação:</p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <span class="code-block-label">Regra de ouro — cole em todos os workflows</span>
+        </div>
+        <pre>Regra de ouro: nunca envie e-mail, faça pagamento, publique conteúdo
+ou altere dados sem apresentar o resultado para minha aprovação primeiro.
+Sempre mostre o que você fez e espere meu ok antes de qualquer ação.</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-avatar">I</div>
+    <h4>Igor | NexusMind</h4>
+    <p>Implemento IA nos processos de PMEs brasileiras — prospecção, vendas e operação.<br>Qualquer dúvida nos passos acima, me chama direto no LinkedIn.</p>
+    <div class="footer-links">
+      <a class="footer-link" href="#">LinkedIn</a>
+      <a class="footer-link" href="#">NexusMind</a>
+    </div>
+    <p style="margin-top: 20px; font-size: 12px; color: var(--text-dim);">
+      Material exclusivo para quem comentou "LEADS". Não compartilhe.
+    </p>
+  </div>
+
+</body>
+</html>

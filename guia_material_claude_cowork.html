@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Guia Completo — Claude Cowork + HubSpot | NexusMind</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --g:   #00C853;
+      --gd:  #00A040;
+      --gl:  rgba(0,200,83,0.12);
+      --gb:  rgba(0,200,83,0.25);
+      --bk:  #0A0A0A;
+      --s1:  #111111;
+      --s2:  #191919;
+      --s3:  #222222;
+      --bd:  #2A2A2A;
+      --wh:  #FFFFFF;
+      --mu:  #888888;
+      --mu2: #555555;
+      --rd:  #EF4444;
+      --am:  #F59E0B;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+
+    body{
+      background:var(--bk);
+      color:var(--wh);
+      font-family:'Inter',sans-serif;
+      font-size:14px;
+      line-height:1.65;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* ── PAGES ── */
+    .page{
+      max-width:794px;
+      margin:0 auto;
+    }
+
+    .pg{
+      padding:64px;
+      border-bottom:1px solid var(--bd);
+      page-break-after:always;
+    }
+
+    /* ── COVER ── */
+    .cover{
+      background:var(--bk);
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .cover::before{
+      content:'';
+      position:absolute;
+      top:-200px;right:-200px;
+      width:600px;height:600px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(0,200,83,0.15) 0%,transparent 65%);
+      pointer-events:none;
+    }
+
+    .cover::after{
+      content:'';
+      position:absolute;
+      bottom:-150px;left:-100px;
+      width:400px;height:400px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(0,200,83,0.07) 0%,transparent 65%);
+      pointer-events:none;
+    }
+
+    .brand{display:flex;align-items:center;gap:8px;}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--g);}
+    .brand-name{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+
+    .cover-mid{padding:60px 0 40px;position:relative;z-index:1;}
+
+    .cover-badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--gl);border:1px solid var(--gb);
+      color:var(--g);font-size:11px;font-weight:700;
+      letter-spacing:.1em;text-transform:uppercase;
+      padding:5px 14px;border-radius:20px;margin-bottom:28px;
+    }
+
+    .cover h1{
+      font-size:48px;font-weight:900;line-height:1.07;
+      letter-spacing:-.03em;margin-bottom:22px;
+    }
+    .cover h1 em{color:var(--g);font-style:normal;}
+
+    .cover-sub{
+      font-size:16px;color:var(--mu);max-width:500px;
+      line-height:1.7;margin-bottom:44px;
+    }
+
+    .cover-pills{display:flex;gap:10px;flex-wrap:wrap;}
+    .pill{
+      display:inline-flex;align-items:center;gap:6px;
+      background:var(--s1);border:1px solid var(--bd);
+      font-size:12px;font-weight:600;color:var(--mu);
+      padding:6px 14px;border-radius:20px;
+    }
+    .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--g);}
+
+    .cover-footer{
+      display:flex;align-items:center;justify-content:space-between;
+      border-top:1px solid var(--bd);padding-top:24px;
+      font-size:12px;color:var(--mu);
+    }
+    .cover-footer strong{color:var(--wh);}
+
+    /* ── EYEBROW ── */
+    .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+    .ey-line{width:22px;height:2px;background:var(--g);flex-shrink:0;}
+    .ey-txt{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g);}
+
+    /* ── TITLES ── */
+    h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;line-height:1.2;}
+    h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+    .sub{color:var(--mu);font-size:13px;margin-bottom:28px;max-width:560px;}
+
+    /* ── CALLOUT ── */
+    .callout{
+      background:var(--gl);border:1px solid var(--gb);
+      border-radius:10px;padding:18px 22px;
+      display:flex;gap:12px;margin:24px 0;
+    }
+    .callout-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+    .callout-body h4{font-size:13px;font-weight:700;color:var(--g);margin-bottom:4px;}
+    .callout-body p{font-size:13px;color:var(--mu);margin:0;}
+
+    /* ── BROWSER MOCKUP ── */
+    .mockup{
+      background:var(--s1);border:1px solid var(--bd);
+      border-radius:12px;overflow:hidden;margin:24px 0;
+    }
+    .mockup-bar{
+      background:var(--s2);border-bottom:1px solid var(--bd);
+      padding:10px 16px;
+      display:flex;align-items:center;gap:10px;
+    }
+    .mockup-dots{display:flex;gap:6px;}
+    .mockup-dots span{
+      width:10px;height:10px;border-radius:50%;display:block;
+    }
+    .dot-r{background:#EF4444;}
+    .dot-y{background:#F59E0B;}
+    .dot-g{background:#22C55E;}
+    .mockup-url{
+      flex:1;background:var(--s3);border:1px solid var(--bd);
+      border-radius:5px;padding:4px 10px;
+      font-size:11px;color:var(--mu);font-family:monospace;
+    }
+    .mockup-body{padding:24px;}
+
+    /* ── INTEGRATION CARD ── */
+    .int-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+    .int-card{
+      background:var(--s3);border:1px solid var(--bd);
+      border-radius:8px;padding:14px;
+      display:flex;flex-direction:column;align-items:center;gap:8px;
+      text-align:center;position:relative;
+    }
+    .int-card.active{border-color:var(--gb);background:var(--gl);}
+    .int-logo{font-size:22px;}
+    .int-name{font-size:11px;font-weight:600;color:var(--wh);}
+    .int-status{font-size:10px;font-weight:600;}
+    .int-card.active .int-status{color:var(--g);}
+    .int-card:not(.active) .int-status{color:var(--mu);}
+    .int-btn{
+      display:block;width:100%;
+      background:var(--g);color:var(--bk);
+      font-size:11px;font-weight:800;
+      border:none;border-radius:6px;padding:6px;
+      cursor:pointer;text-align:center;margin-top:4px;
+    }
+    .connected-badge{
+      position:absolute;top:-6px;right:-6px;
+      background:var(--g);color:var(--bk);
+      font-size:9px;font-weight:800;
+      padding:2px 6px;border-radius:10px;
+    }
+
+    /* ── WORKFLOW CONFIG MOCKUP ── */
+    .wf-header{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:16px;
+    }
+    .wf-title{font-size:14px;font-weight:700;}
+    .wf-toggle{
+      display:flex;align-items:center;gap:6px;
+      font-size:11px;color:var(--mu);
+    }
+    .toggle{
+      width:34px;height:18px;background:var(--g);
+      border-radius:10px;position:relative;
+    }
+    .toggle::after{
+      content:'';position:absolute;
+      right:3px;top:3px;
+      width:12px;height:12px;
+      border-radius:50%;background:var(--bk);
+    }
+
+    .prompt-area{
+      background:var(--bk);border:1px solid var(--bd);
+      border-radius:8px;padding:14px;
+      font-family:monospace;font-size:12px;
+      color:#a8d8a8;line-height:1.8;
+      margin-bottom:14px;
+    }
+    .prompt-area .ph{color:var(--am);font-style:italic;}
+
+    .criteria-row{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+      margin-bottom:14px;
+    }
+    .cr-card{
+      background:var(--s3);border:1px solid var(--bd);
+      border-radius:8px;padding:12px;
+    }
+    .cr-badge{
+      display:inline-block;font-size:10px;font-weight:700;
+      padding:2px 8px;border-radius:4px;margin-bottom:8px;
+    }
+    .cr-hot{background:rgba(239,68,68,.15);color:#EF4444;border:1px solid rgba(239,68,68,.3);}
+    .cr-warm{background:rgba(245,158,11,.15);color:#F59E0B;border:1px solid rgba(245,158,11,.3);}
+    .cr-cold{background:rgba(96,165,250,.15);color:#60A5FA;border:1px solid rgba(96,165,250,.3);}
+    .cr-items{font-size:11px;color:var(--mu);display:flex;flex-direction:column;gap:4px;}
+    .cr-item::before{content:'— ';color:var(--mu2);}
+
+    /* ── NOTIFICATION MOCKUP ── */
+    .notif-list{display:flex;flex-direction:column;gap:8px;}
+    .notif{
+      background:var(--s3);border:1px solid var(--bd);
+      border-radius:8px;padding:14px 16px;
+      display:flex;gap:12px;align-items:flex-start;
+    }
+    .notif-icon{
+      width:32px;height:32px;border-radius:8px;
+      display:flex;align-items:center;justify-content:center;
+      font-size:15px;flex-shrink:0;
+    }
+    .notif-icon.hot{background:rgba(239,68,68,.15);}
+    .notif-icon.warm{background:rgba(245,158,11,.15);}
+    .notif-icon.cold{background:rgba(96,165,250,.15);}
+    .notif-body{}
+    .notif-name{font-size:13px;font-weight:700;margin-bottom:2px;}
+    .notif-desc{font-size:12px;color:var(--mu);}
+    .notif-step{font-size:11px;font-weight:600;margin-top:4px;}
+    .notif-step.hot{color:#EF4444;}
+    .notif-step.warm{color:#F59E0B;}
+    .notif-step.cold{color:#60A5FA;}
+
+    /* ── APPROVAL MOCKUP ── */
+    .approval-card{
+      background:var(--s3);border:1px solid var(--gb);
+      border-radius:10px;overflow:hidden;margin-bottom:10px;
+    }
+    .approval-header{
+      background:var(--gl);padding:12px 16px;
+      display:flex;align-items:center;gap:8px;
+    }
+    .approval-header span{font-size:13px;font-weight:700;color:var(--g);}
+    .approval-body{padding:14px 16px;}
+    .approval-body p{font-size:13px;color:var(--wh);margin-bottom:10px;}
+    .approval-body .detail{font-size:12px;color:var(--mu);margin-bottom:12px;}
+    .approval-actions{display:flex;gap:8px;}
+    .btn-approve{
+      background:var(--g);color:var(--bk);
+      font-size:12px;font-weight:700;border:none;
+      border-radius:6px;padding:7px 18px;cursor:pointer;
+    }
+    .btn-edit{
+      background:transparent;color:var(--mu);
+      font-size:12px;font-weight:600;border:1px solid var(--bd);
+      border-radius:6px;padding:7px 14px;cursor:pointer;
+    }
+
+    /* ── STEP TIMELINE ── */
+    .timeline{display:flex;flex-direction:column;gap:0;}
+    .tl-step{display:flex;gap:18px;position:relative;}
+    .tl-step:not(:last-child)::after{
+      content:'';position:absolute;
+      left:17px;top:42px;bottom:0;
+      width:2px;background:var(--bd);
+    }
+    .tl-num{
+      width:36px;height:36px;border-radius:50%;
+      background:var(--g);color:var(--bk);
+      font-size:14px;font-weight:900;
+      display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;position:relative;z-index:1;
+    }
+    .tl-right{padding-bottom:32px;flex:1;}
+    .tl-title{font-size:15px;font-weight:800;margin-top:7px;margin-bottom:5px;}
+    .tl-desc{font-size:13px;color:var(--mu);line-height:1.6;}
+
+    /* ── CODE BLOCK ── */
+    .code-wrap{
+      background:var(--bk);border:1px solid var(--bd);
+      border-radius:10px;overflow:hidden;margin:16px 0;
+    }
+    .code-header{
+      background:var(--s2);border-bottom:1px solid var(--bd);
+      padding:9px 16px;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .code-label{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;}
+    .code-hint{font-size:10px;color:var(--mu2);}
+    pre{
+      padding:18px;font-size:12px;line-height:1.8;
+      color:#a8d8a8;font-family:'JetBrains Mono','Fira Code',monospace;
+      white-space:pre-wrap;word-break:break-word;
+    }
+    pre .ph{color:var(--am);font-style:italic;}
+
+    /* ── WORKFLOW CARDS ── */
+    .wf-list{display:flex;flex-direction:column;gap:12px;}
+    .wf-card{
+      background:var(--s1);border:1px solid var(--bd);
+      border-radius:10px;padding:18px 20px;
+      display:grid;grid-template-columns:40px 1fr auto;
+      gap:14px;align-items:start;
+    }
+    .wf-icon{
+      width:40px;height:40px;border-radius:10px;
+      background:var(--s2);border:1px solid var(--bd);
+      display:flex;align-items:center;justify-content:center;font-size:18px;
+    }
+    .wf-info h4{font-size:14px;font-weight:700;margin-bottom:3px;}
+    .wf-info p{font-size:12px;color:var(--mu);margin:0 0 6px;}
+    .wf-chips{display:flex;gap:5px;flex-wrap:wrap;}
+    .chip{
+      font-size:10px;font-weight:600;
+      background:var(--s2);border:1px solid var(--bd);
+      color:var(--mu);padding:2px 7px;border-radius:4px;
+    }
+    .wf-meta{text-align:right;white-space:nowrap;}
+    .wf-when{font-size:11px;font-weight:700;color:var(--g);}
+    .wf-save{font-size:11px;color:var(--mu2);}
+
+    /* ── SEM GRID ── */
+    .sem-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;}
+    .sem-item{
+      display:flex;align-items:flex-start;gap:10px;
+      background:var(--s1);border:1px solid var(--bd);
+      border-radius:8px;padding:14px;
+    }
+    .sem-x{
+      width:18px;height:18px;border-radius:50%;
+      background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);
+      color:var(--rd);font-size:9px;font-weight:900;
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+    }
+    .sem-txt{font-size:12px;color:var(--wh);line-height:1.4;}
+
+    /* ── CAPS ── */
+    .caps{
+      background:var(--g);border-radius:12px;
+      padding:28px 32px;text-align:center;margin:40px 0;
+    }
+    .caps p{font-size:18px;font-weight:900;color:var(--bk);line-height:1.3;letter-spacing:-.01em;}
+
+    /* ── RESULT BANNER ── */
+    .result-banner{
+      background:var(--gl);border:1px solid var(--gb);
+      border-radius:12px;padding:24px 28px;margin:24px 0;
+    }
+    .result-banner p{font-size:16px;font-weight:700;line-height:1.5;}
+    .result-banner p em{color:var(--g);font-style:normal;}
+
+    /* ── CTA FINAL ── */
+    .cta-final{
+      background:var(--s1);border:1px solid var(--bd);
+      border-radius:14px;padding:36px;text-align:center;
+    }
+    .cta-kw{
+      display:inline-block;background:var(--g);color:var(--bk);
+      font-size:24px;font-weight:900;letter-spacing:.08em;
+      padding:10px 30px;border-radius:8px;margin-bottom:16px;
+    }
+    .cta-final h3{font-size:20px;font-weight:800;margin-bottom:6px;}
+    .cta-final .csub{color:var(--mu);font-size:13px;margin-bottom:22px;}
+    .cta-items{text-align:left;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+    .cta-item{display:flex;gap:10px;font-size:13px;}
+    .ca{color:var(--g);font-weight:700;flex-shrink:0;}
+    .cta-note{
+      font-size:12px;color:var(--mu);
+      border-top:1px solid var(--bd);padding-top:16px;
+    }
+
+    /* ── FOOTER ── */
+    .footer{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:24px 64px;border-top:1px solid var(--bd);
+    }
+    .footer .fb{display:flex;align-items:center;gap:7px;}
+    .footer .fb .d{width:7px;height:7px;border-radius:50%;background:var(--g);}
+    .footer .fb span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+    .footer .fc{font-size:11px;color:var(--mu);}
+
+    /* ── DIVIDER ── */
+    hr{border:none;border-top:1px solid var(--bd);margin:32px 0;}
+
+    /* ── PRINT ── */
+    @media print{
+      body{background:#0A0A0A;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+      .pg{page-break-after:always;}
+      .tl-step,.wf-card,.notif,.approval-card{page-break-inside:avoid;}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ CAPA ══ -->
+<div class="pg cover">
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div class="brand-name">NexusMind</div>
+  </div>
+
+  <div class="cover-mid">
+    <div class="cover-badge">📩 Você pediu · Aqui está</div>
+    <h1>Como qualificar<br><em>100% dos seus leads</em><br>automaticamente</h1>
+    <p class="cover-sub">O guia completo para conectar o Claude Cowork ao seu HubSpot e nunca mais perder lead por falta de triagem — sem código, sem TI, sem lead esquecido na fila.</p>
+    <div class="cover-pills">
+      <div class="pill"><span class="dot"></span> 5 passos com prints</div>
+      <div class="pill"><span class="dot"></span> Prompt pronto para copiar</div>
+      <div class="pill"><span class="dot"></span> 5 workflows essenciais</div>
+      <div class="pill"><span class="dot"></span> Sem TI</div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div>Preparado por <strong>Igor · NexusMind</strong></div>
+    <div>Material exclusivo · Quem comentou "VENDAS"</div>
+  </div>
+</div>
+
+<!-- ══ PG 2 — O PROBLEMA ══ -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Contexto</div></div>
+  <h2>Por que você está perdendo leads hoje</h2>
+  <p class="sub">Antes de configurar qualquer ferramenta, entenda o problema real.</p>
+
+  <div class="timeline">
+    <div class="tl-step">
+      <div class="tl-num">1</div>
+      <div class="tl-right">
+        <div class="tl-title">Lead entra no formulário</div>
+        <div class="tl-desc">Alguém preencheu o seu formulário de contato, veio de um anúncio, clicou no seu LinkedIn ou pediu informação pelo WhatsApp.</div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">2</div>
+      <div class="tl-right">
+        <div class="tl-title">Ninguém viu a tempo</div>
+        <div class="tl-desc">O CRM recebeu. O e-mail chegou. Mas o time estava em reunião, em atendimento ou simplesmente não viu a notificação. O lead esperou.</div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">3</div>
+      <div class="tl-right">
+        <div class="tl-title">O concorrente respondeu primeiro</div>
+        <div class="tl-desc">Lead quente esfria em menos de 5 minutos. Quem chega primeiro cria a ancoragem. Quem chega depois justifica por que deveria ter prioridade.</div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">4</div>
+      <div class="tl-right">
+        <div class="tl-title">Você perdeu a venda sem saber que ela existia</div>
+        <div class="tl-desc">O lead nunca respondeu mais. Não houve disputa — foi embora em silêncio. E você continuou achando que o mês estava fraco, sem saber que a causa era operacional.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">⚡</div>
+    <div class="callout-body">
+      <h4>A solução não é contratar mais gente</h4>
+      <p>É ter um filtro inteligente que vê todos os leads, classifica por prioridade e te avisa antes de você abrir o computador. Isso é o que o Claude Cowork faz.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PG 3 — PASSO 1 ══ -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 1 de 5</div></div>
+  <h2>Conecte o HubSpot</h2>
+  <p class="sub">1 clique. Sem código. Sem TI. A integração é nativa — você só autoriza o acesso.</p>
+
+  <div class="mockup">
+    <div class="mockup-bar">
+      <div class="mockup-dots">
+        <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+      </div>
+      <div class="mockup-url">claude.ai/cowork/integrations</div>
+    </div>
+    <div class="mockup-body">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px;">Integrações disponíveis</div>
+      <div style="font-size:11px;color:var(--mu);margin-bottom:16px;">Conecte suas ferramentas com 1 clique. Sem código.</div>
+      <div class="int-grid">
+        <div class="int-card active">
+          <div class="connected-badge">✓ Conectado</div>
+          <div class="int-logo">🟠</div>
+          <div class="int-name">HubSpot</div>
+          <div class="int-status">● Ativo</div>
+        </div>
+        <div class="int-card">
+          <div class="int-logo">📊</div>
+          <div class="int-name">QuickBooks</div>
+          <div class="int-status">Não conectado</div>
+          <div class="int-btn">Conectar</div>
+        </div>
+        <div class="int-card">
+          <div class="int-logo">🎨</div>
+          <div class="int-name">Canva</div>
+          <div class="int-status">Não conectado</div>
+          <div class="int-btn">Conectar</div>
+        </div>
+        <div class="int-card">
+          <div class="int-logo">📄</div>
+          <div class="int-name">DocuSign</div>
+          <div class="int-status">Não conectado</div>
+          <div class="int-btn">Conectar</div>
+        </div>
+        <div class="int-card">
+          <div class="int-logo">📧</div>
+          <div class="int-name">Gmail</div>
+          <div class="int-status">Não conectado</div>
+          <div class="int-btn">Conectar</div>
+        </div>
+        <div class="int-card">
+          <div class="int-logo">📅</div>
+          <div class="int-name">G. Agenda</div>
+          <div class="int-status">Não conectado</div>
+          <div class="int-btn">Conectar</div>
+        </div>
+      </div>
+      <div style="background:var(--gl);border:1px solid var(--gb);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--g);font-weight:600;">
+        ✓ HubSpot conectado com sucesso — leitura e escrita de contatos e deals ativadas.
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <h4>O que o Claude pede acesso?</h4>
+      <p>Leitura e escrita nos contatos, deals e propriedades do HubSpot. Sem acesso a pagamentos, dados financeiros ou configurações de conta.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PG 4 — PASSO 2 ══ -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 2 de 5</div></div>
+  <h2>Configure o critério de qualificação</h2>
+  <p class="sub">Você diz ao Claude o que é um lead bom, morno e frio. Ele aplica em 100% dos leads sem exceção.</p>
+
+  <div class="mockup">
+    <div class="mockup-bar">
+      <div class="mockup-dots">
+        <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+      </div>
+      <div class="mockup-url">claude.ai/cowork/workflows/triagem-leads</div>
+    </div>
+    <div class="mockup-body">
+      <div class="wf-header">
+        <div class="wf-title">Workflow: Triagem de Leads</div>
+        <div class="wf-toggle"><div class="toggle"></div> Ativo</div>
+      </div>
+      <div style="font-size:11px;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;">Instruções para o Claude</div>
+      <div class="prompt-area">Quando um novo lead entrar no HubSpot, analise os campos
+disponíveis e classifique como HOT, MORNO ou FRIO:
+
+HOT — se qualquer um destes for verdadeiro:
+- Empresa com mais de <span class="ph">[X funcionários]</span>
+- Segmento: <span class="ph">[seu segmento ideal]</span>
+- Urgência imediata ou prazo até 30 dias
+
+MORNO — se qualquer um destes for verdadeiro:
+- Prazo entre 30 e 90 dias
+- Fit de segmento bom, sem orçamento informado
+
+FRIO — se qualquer um destes for verdadeiro:
+- Fora do segmento foco
+- Formulário incompleto (menos de 3 campos)
+
+Após classificar, escreva resumo em 3 linhas:
+1. Quem é (cargo + empresa + segmento)
+2. O que quer (dor ou objetivo declarado)
+3. Próximo passo sugerido</div>
+      <div style="display:flex;gap:8px;">
+        <div style="flex:1;background:var(--g);color:var(--bk);font-size:12px;font-weight:700;border-radius:6px;padding:8px;text-align:center;cursor:pointer;">Salvar e ativar</div>
+        <div style="background:var(--s3);border:1px solid var(--bd);color:var(--mu);font-size:12px;border-radius:6px;padding:8px 14px;cursor:pointer;">Testar</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px;margin-bottom:12px;">Como adaptar para o seu negócio</h3>
+  <div class="criteria-row">
+    <div class="cr-card">
+      <div class="cr-badge cr-hot">🔴 HOT</div>
+      <div class="cr-items">
+        <div class="cr-item">+X funcionários</div>
+        <div class="cr-item">Segmento ideal</div>
+        <div class="cr-item">Urgência &lt; 30 dias</div>
+        <div class="cr-item">Contato anterior</div>
+      </div>
+    </div>
+    <div class="cr-card">
+      <div class="cr-badge cr-warm">🟡 MORNO</div>
+      <div class="cr-items">
+        <div class="cr-item">30–90 dias de prazo</div>
+        <div class="cr-item">Segmento secundário</div>
+        <div class="cr-item">Sem orçamento definido</div>
+        <div class="cr-item">Fit bom, timing incerto</div>
+      </div>
+    </div>
+    <div class="cr-card">
+      <div class="cr-badge cr-cold">🔵 FRIO</div>
+      <div class="cr-items">
+        <div class="cr-item">Fora do segmento</div>
+        <div class="cr-item">Prazo +90 dias</div>
+        <div class="cr-item">Formulário incompleto</div>
+        <div class="cr-item">Ticket abaixo do mínimo</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PG 5 — PASSO 3 ══ -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 3 de 5</div></div>
+  <h2>Defina a régua de prioridade</h2>
+  <p class="sub">Copie o prompt abaixo, substitua os campos em laranja pelo que define um bom cliente para você e cole no Claude Cowork.</p>
+
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">Prompt de qualificação — copie e adapte</span>
+      <span class="code-hint">campos em laranja = você preenche</span>
+    </div>
+    <pre>Quando um novo lead entrar no HubSpot, analise os campos
+disponíveis e classifique como HOT, MORNO ou FRIO
+seguindo os critérios abaixo:
+
+HOT — classifique assim se qualquer um destes for verdadeiro:
+- Empresa com mais de <span class="ph">[X funcionários]</span>
+- Segmento: <span class="ph">[seu segmento ideal — ex: clínicas, e-commerce, SaaS]</span>
+- Urgência declarada como imediata ou prazo até 30 dias
+- Histórico de contato anterior com a empresa
+
+MORNO — classifique assim se qualquer um destes for verdadeiro:
+- Empresa entre <span class="ph">[Y]</span> e <span class="ph">[X]</span> funcionários
+- Segmento secundário: <span class="ph">[segmentos que também atende]</span>
+- Prazo declarado entre 30 e 90 dias
+- Fit bom de segmento, sem orçamento informado
+
+FRIO — classifique assim se qualquer um destes for verdadeiro:
+- Empresa pequena demais para ticket mínimo de <span class="ph">[R$ valor]</span>
+- Segmento fora do foco atual
+- Sem prazo definido ou prazo acima de 90 dias
+- Formulário incompleto (menos de 3 campos preenchidos)
+
+Após classificar, escreva um resumo em 3 linhas:
+1. Quem é: cargo + empresa + segmento
+2. O que quer: dor ou objetivo declarado
+3. Próximo passo: ligar hoje / enviar material / nurturing</pre>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">🔒</div>
+    <div class="callout-body">
+      <h4>Regra de ouro — cole sempre no início das instruções</h4>
+      <p>Nunca envie e-mail, altere dados ou agende reunião sem apresentar o resultado para minha aprovação primeiro. Sempre mostre o que você fez e espere meu ok.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PG 6 — PASSO 4 ══ -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 4 de 5</div></div>
+  <h2>Ative o resumo diário</h2>
+  <p class="sub">Todo dia de manhã, antes de você abrir o computador, Claude já leu todos os leads do dia anterior e te manda o briefing pronto.</p>
+
+  <div class="mockup">
+    <div class="mockup-bar">
+      <div class="mockup-dots">
+        <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+      </div>
+      <div class="mockup-url">claude.ai/cowork — Resumo diário · Segunda · 07h32</div>
+    </div>
+    <div class="mockup-body">
+      <div style="font-size:13px;font-weight:700;margin-bottom:4px;">📋 Briefing de leads — hoje</div>
+      <div style="font-size:11px;color:var(--mu);margin-bottom:16px;">4 leads novos · 2 HOT · 1 MORNO · 1 FRIO</div>
+      <div class="notif-list">
+        <div class="notif">
+          <div class="notif-icon hot">🔴</div>
+          <div class="notif-body">
+            <div class="notif-name">Ricardo Alves · CEO · Clínica OdontoPlus (32 func.)</div>
+            <div class="notif-desc">Quer implementar IA no agendamento. Prazo: imediato. Já usou concorrente.</div>
+            <div class="notif-step hot">→ Ligar hoje antes das 14h</div>
+          </div>
+        </div>
+        <div class="notif">
+          <div class="notif-icon hot">🔴</div>
+          <div class="notif-body">
+            <div class="notif-name">Fernanda Costa · Diretora Comercial · AgênciaX (18 func.)</div>
+            <div class="notif-desc">Prospecção ativa travada. Time de 3 SDRs sem resultado. Urgência alta.</div>
+            <div class="notif-step hot">→ Ligar hoje · Mencionar o caso de automação de prospecção</div>
+          </div>
+        </div>
+        <div class="notif">
+          <div class="notif-icon warm">🟡</div>
+          <div class="notif-body">
+            <div class="notif-name">Paulo Mendes · Sócio · Escritório Contábil Beta</div>
+            <div class="notif-desc">Interesse em automação de fechamento mensal. Prazo: Q3. Orçamento não informado.</div>
+            <div class="notif-step warm">→ Enviar material sobre automação financeira</div>
+          </div>
+        </div>
+        <div class="notif">
+          <div class="notif-icon cold">🔵</div>
+          <div class="notif-body">
+            <div class="notif-name">Ana Lima · Estagiária · Startup sem nome (3 func.)</div>
+            <div class="notif-desc">Formulário incompleto. Sem cargo decisor. Fora do perfil de ticket.</div>
+            <div class="notif-step cold">→ Colocar em nurturing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PG 7 — PASSO 5 ══ -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 5 de 5</div></div>
+  <h2>Você aprova. Claude executa.</h2>
+  <p class="sub">Nenhuma ação sai sem o seu ok. Você tem controle total sem precisar monitorar cada etapa manualmente.</p>
+
+  <div class="mockup">
+    <div class="mockup-bar">
+      <div class="mockup-dots">
+        <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+      </div>
+      <div class="mockup-url">claude.ai/cowork — Aprovações pendentes</div>
+    </div>
+    <div class="mockup-body">
+      <div style="font-size:12px;color:var(--mu);margin-bottom:14px;">2 ações aguardando sua aprovação</div>
+
+      <div class="approval-card">
+        <div class="approval-header">
+          <span>✉️</span>
+          <span>Claude quer enviar e-mail de follow-up</span>
+        </div>
+        <div class="approval-body">
+          <p><strong>Para:</strong> Ricardo Alves · ricardo@odontoplus.com.br</p>
+          <div class="detail">
+            "Olá Ricardo, tudo bem? Vi que você entrou em contato ontem sobre automação de agendamento. Tenho um caso parecido com o da sua clínica que pode te interessar — quando você teria 20 minutos essa semana?"
+          </div>
+          <div class="approval-actions">
+            <button class="btn-approve">✓ Aprovar e enviar</button>
+            <button class="btn-edit">Editar antes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="approval-card" style="margin-top:10px;">
+        <div class="approval-header">
+          <span>📝</span>
+          <span>Claude quer atualizar propriedade no HubSpot</span>
+        </div>
+        <div class="approval-body">
+          <p><strong>Contato:</strong> Ricardo Alves · Status atual: Novo</p>
+          <div class="detail">Atualizar status para: <strong style="color:var(--g)">HOT — Follow-up iniciado</strong> · Adicionar nota: "Lead qualificado, e-mail enviado em DD/MM"</div>
+          <div class="approval-actions">
+            <button class="btn-approve">✓ Aprovar</button>
+            <button class="btn-edit">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-banner" style="margin-top:28px;">
+    <p><em>100% dos leads vistos, priorizados e com contexto</em> — antes mesmo de você abrir o computador. Seu comercial para de apagar incêndio e começa a atacar oportunidade.</p>
+  </div>
+
+  <div class="sem-grid">
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem lead esquecido na fila esperando resposta</div></div>
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem BDR perdendo tempo com lead frio que nunca vai comprar</div></div>
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem abrir 5 plataformas para entender o histórico do prospect</div></div>
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem perder reunião para o concorrente que respondeu mais rápido</div></div>
+  </div>
+
+  <div class="caps">
+    <p>ISSO É O SEU TIME DE VENDAS COM IA COMO PRIMEIRO FILTRO.<br>ANTES DE QUALQUER HUMANO.</p>
+  </div>
+</div>
+
+<!-- ══ PG 8 — 5 WORKFLOWS ══ -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Bônus</div></div>
+  <h2>Os 5 workflows que toda PME deve ativar primeiro</h2>
+  <p class="sub">Todos nativos no Claude Cowork. Sem código. Ative nesta ordem — cada um libera tempo para o próximo.</p>
+
+  <div class="wf-list">
+    <div class="wf-card">
+      <div class="wf-icon">🎯</div>
+      <div class="wf-info">
+        <h4>Triagem e qualificação de leads</h4>
+        <p>Classifica todo lead novo com seus critérios e te manda resumo antes de você abrir o CRM.</p>
+        <div class="wf-chips"><span class="chip">HubSpot</span><span class="chip">Gmail</span></div>
+      </div>
+      <div class="wf-meta"><div class="wf-when">Semana 1 — Primeiro</div><div class="wf-save">1–2h/dia economizadas</div></div>
+    </div>
+
+    <div class="wf-card">
+      <div class="wf-icon">💰</div>
+      <div class="wf-info">
+        <h4>Chase de faturas em aberto</h4>
+        <p>Identifica faturas vencidas, redige cobrança personalizada e aguarda sua aprovação antes de enviar.</p>
+        <div class="wf-chips"><span class="chip">QuickBooks</span><span class="chip">Gmail</span></div>
+      </div>
+      <div class="wf-meta"><div class="wf-when">Semana 1</div><div class="wf-save">Financeiro manual eliminado</div></div>
+    </div>
+
+    <div class="wf-card">
+      <div class="wf-icon">☀️</div>
+      <div class="wf-info">
+        <h4>Briefing diário da operação</h4>
+        <p>Todo dia às 7h30, Claude lê seus e-mails, verifica a agenda e te manda o resumo do que precisa de atenção.</p>
+        <div class="wf-chips"><span class="chip">Gmail</span><span class="chip">Google Agenda</span></div>
+      </div>
+      <div class="wf-meta"><div class="wf-when">Semana 1</div><div class="wf-save">30–45min/dia economizadas</div></div>
+    </div>
+
+    <div class="wf-card">
+      <div class="wf-icon">📄</div>
+      <div class="wf-info">
+        <h4>Triagem de contratos</h4>
+        <p>Quando um contrato chega para assinatura, Claude lê e te apresenta um resumo antes de você abrir o documento.</p>
+        <div class="wf-chips"><span class="chip">DocuSign</span><span class="chip">Google Drive</span></div>
+      </div>
+      <div class="wf-meta"><div class="wf-when">Semana 2</div><div class="wf-save">Leitura manual eliminada</div></div>
+    </div>
+
+    <div class="wf-card">
+      <div class="wf-icon">📣</div>
+      <div class="wf-info">
+        <h4>Lançamento de campanhas</h4>
+        <p>Você descreve a campanha. Claude cria os textos, organiza os assets e apresenta para aprovação antes de publicar.</p>
+        <div class="wf-chips"><span class="chip">Canva</span><span class="chip">Google Drive</span></div>
+      </div>
+      <div class="wf-meta"><div class="wf-when">Semana 2–3</div><div class="wf-save">Brief e copies sem agência</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PG 9 — CTA FINAL ══ -->
+<div class="pg" style="display:flex;flex-direction:column;justify-content:center;min-height:70vh;">
+  <div class="cta-final">
+    <div class="cta-kw">VENDAS</div>
+    <h3>Próximo passo: implementar</h3>
+    <p class="csub">Se você chegou até aqui, já tem tudo para configurar. Se travar em algum ponto, me chama direto.</p>
+    <div class="cta-items">
+      <div class="cta-item"><span class="ca">→</span> Abra o claude.ai e vá em Cowork → Integrações</div>
+      <div class="cta-item"><span class="ca">→</span> Conecte o HubSpot (1 clique)</div>
+      <div class="cta-item"><span class="ca">→</span> Copie o prompt do Passo 3 e adapte para o seu negócio</div>
+      <div class="cta-item"><span class="ca">→</span> Ative o workflow de triagem e teste com um lead fictício</div>
+      <div class="cta-item"><span class="ca">→</span> Observe o primeiro resumo diário chegar amanhã de manhã</div>
+    </div>
+    <div class="cta-note">
+      Dúvida em qualquer etapa? Me chama no LinkedIn — <strong style="color:var(--wh);">Igor · NexusMind</strong><br>
+      Quero saber quando o seu primeiro resumo diário chegar. 🟢
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="fb"><div class="d"></div><span>NexusMind</span></div>
+  <div class="fc">Material exclusivo · Não compartilhe · © 2025</div>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Guias NexusMind</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:#0A0A0A;color:#fff;font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;}
+    .brand{display:flex;align-items:center;gap:8px;margin-bottom:48px;}
+    .brand-dot{width:10px;height:10px;border-radius:50%;background:#00C853;}
+    .brand-name{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+    h1{font-size:clamp(28px,5vw,42px);font-weight:900;letter-spacing:-.03em;text-align:center;margin-bottom:10px;line-height:1.1;}
+    h1 em{color:#00C853;font-style:normal;}
+    .sub{color:#888;font-size:15px;text-align:center;margin-bottom:48px;}
+    .cards{display:flex;flex-direction:column;gap:12px;width:100%;max-width:560px;}
+    .card{
+      display:flex;align-items:center;justify-content:space-between;
+      background:#111;border:1px solid #222;border-radius:12px;
+      padding:20px 24px;text-decoration:none;color:#fff;
+      transition:border-color .2s;
+    }
+    .card:hover{border-color:#00C853;}
+    .card-left{}
+    .card-tag{font-size:10px;font-weight:700;color:#00C853;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+    .card-title{font-size:15px;font-weight:700;}
+    .card-arrow{font-size:18px;color:#555;}
+    .card:hover .card-arrow{color:#00C853;}
+    footer{margin-top:48px;font-size:12px;color:#444;}
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div class="brand-name">NexusMind</div>
+  </div>
+
+  <h1>Guias <em>gratuitos</em><br>de IA para negócios</h1>
+  <p class="sub">Materiais exclusivos enviados na DM para quem comenta nos posts.</p>
+
+  <div class="cards">
+    <a class="card" href="guia_material_claude_cowork.html">
+      <div class="card-left">
+        <div class="card-tag">Comentou "VENDAS"</div>
+        <div class="card-title">Como qualificar 100% dos seus leads com Claude Cowork</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" href="material_leads.html">
+      <div class="card-left">
+        <div class="card-tag">Comentou "LEADS"</div>
+        <div class="card-title">Triagem de leads com Claude Cowork + HubSpot</div>
+      </div>
+      <div class="card-arrow">→</div>
+    </a>
+  </div>
+
+  <footer>© 2025 NexusMind · Igor · Todos os direitos reservados</footer>
+</body>
+</html>
