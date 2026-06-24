@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Guia Claude Design | NexusMind</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --g:#00C853;--gl:rgba(0,200,83,.1);--gb:rgba(0,200,83,.25);
+      --bk:#0A0A0A;--s1:#111;--s2:#191919;--bd:#2A2A2A;
+      --wh:#FFF;--mu:#888;--mu2:#555;--rd:#EF4444;--am:#F59E0B;
+      --cb:#1A1A2E;--cm:#16213E;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bk);color:var(--wh);font-family:'Inter',sans-serif;font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+    .page{max-width:794px;margin:0 auto;}
+    .pg{padding:64px;border-bottom:1px solid var(--bd);page-break-after:always;}
+    .pg:last-child{border-bottom:none;}
+
+    .brand{display:flex;align-items:center;gap:8px;}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--g);}
+    .brand-name{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+
+    .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+    .cover::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,83,.14) 0%,transparent 65%);pointer-events:none;}
+    .cover-mid{padding:60px 0 40px;position:relative;z-index:1;}
+    .cover-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gl);border:1px solid var(--gb);color:var(--g);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:28px;}
+    .cover h1{font-size:46px;font-weight:900;line-height:1.07;letter-spacing:-.03em;margin-bottom:20px;}
+    .cover h1 em{color:var(--g);font-style:normal;}
+    .cover-sub{font-size:16px;color:var(--mu);max-width:500px;line-height:1.7;margin-bottom:44px;}
+    .cover-pills{display:flex;gap:10px;flex-wrap:wrap;}
+    .pill{display:inline-flex;align-items:center;gap:6px;background:var(--s1);border:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--mu);padding:6px 14px;border-radius:20px;}
+    .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--g);}
+    .cover-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bd);padding-top:24px;font-size:12px;color:var(--mu);}
+    .cover-footer strong{color:var(--wh);}
+
+    .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+    .ey-line{width:22px;height:2px;background:var(--g);flex-shrink:0;}
+    .ey-txt{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g);}
+
+    h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;line-height:1.2;}
+    h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+    .sub{color:var(--mu);font-size:13px;margin-bottom:28px;max-width:560px;}
+
+    .callout{background:var(--gl);border:1px solid var(--gb);border-radius:10px;padding:18px 22px;display:flex;gap:12px;margin:20px 0;}
+    .callout-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+    .callout-body h4{font-size:13px;font-weight:700;color:var(--g);margin-bottom:4px;}
+    .callout-body p{font-size:13px;color:var(--mu);margin:0;}
+
+    .timeline{display:flex;flex-direction:column;}
+    .tl-step{display:flex;gap:18px;position:relative;}
+    .tl-step:not(:last-child)::after{content:'';position:absolute;left:17px;top:42px;bottom:0;width:2px;background:var(--bd);}
+    .tl-num{width:36px;height:36px;border-radius:50%;background:var(--g);color:var(--bk);font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;}
+    .tl-right{padding-bottom:32px;flex:1;}
+    .tl-title{font-size:15px;font-weight:800;margin-top:7px;margin-bottom:5px;}
+    .tl-desc{font-size:13px;color:var(--mu);line-height:1.6;}
+
+    .chat-window{background:var(--cb);border:1px solid #2A2A4A;border-radius:14px;overflow:hidden;margin:20px 0;}
+    .chat-bar{background:#0F0F23;border-bottom:1px solid #2A2A4A;padding:12px 18px;display:flex;align-items:center;gap:10px;}
+    .chat-dots{display:flex;gap:6px;}
+    .chat-dots span{width:10px;height:10px;border-radius:50%;display:block;}
+    .dot-r{background:#EF4444;}.dot-y{background:#F59E0B;}.dot-g2{background:#22C55E;}
+    .chat-title{font-size:12px;color:#8080C0;font-weight:600;margin-left:8px;}
+    .chat-body{padding:20px;display:flex;flex-direction:column;gap:14px;}
+    .msg-user{display:flex;justify-content:flex-end;}
+    .bubble-user{background:#3B3B8A;border-radius:12px 12px 2px 12px;padding:12px 16px;max-width:82%;font-size:13px;line-height:1.6;color:#E0E0FF;}
+    .msg-claude{display:flex;gap:10px;align-items:flex-start;}
+    .claude-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#CC785C,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;margin-top:2px;}
+    .bubble-claude{background:var(--cm);border:1px solid #2A2A4A;border-radius:2px 12px 12px 12px;padding:12px 16px;flex:1;font-size:13px;line-height:1.7;color:#C8C8E8;}
+    .bubble-claude strong{color:#E0E0FF;}
+    .ci{background:#0A0A20;color:#7FD77F;font-family:'JetBrains Mono',monospace;font-size:11px;padding:1px 5px;border-radius:3px;}
+    .artifact{background:#0A0A1A;border:1px solid #3A3A6A;border-radius:10px;margin-top:10px;overflow:hidden;}
+    .artifact-bar{background:#141430;border-bottom:1px solid #2A2A4A;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;}
+    .artifact-label{font-size:11px;color:#8080C0;font-weight:600;}
+    .artifact-type{font-size:10px;background:#1E1E50;color:#6060C0;padding:2px 8px;border-radius:4px;}
+    .artifact-preview{padding:16px;font-size:12px;color:#7FD77F;font-family:'JetBrains Mono',monospace;line-height:1.7;}
+    .chat-input{background:#0F0F23;border-top:1px solid #2A2A4A;padding:12px 16px;display:flex;gap:10px;align-items:center;}
+    .chat-input-box{flex:1;background:#1A1A3A;border:1px solid #3A3A6A;border-radius:8px;padding:8px 12px;font-size:12px;color:#8080C0;}
+    .chat-send{width:30px;height:30px;border-radius:8px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:var(--bk);font-weight:900;}
+
+    .code-wrap{background:var(--bk);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin:16px 0;}
+    .code-header{background:var(--s2);border-bottom:1px solid var(--bd);padding:9px 16px;display:flex;justify-content:space-between;align-items:center;}
+    .code-label{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;}
+    .code-hint{font-size:10px;color:var(--mu2);}
+    pre{padding:18px;font-size:12px;line-height:1.8;color:#a8d8a8;font-family:'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-word;}
+    pre .ph{color:var(--am);font-style:italic;}
+    pre .cm{color:var(--mu2);}
+
+    .mat-list{display:flex;flex-direction:column;gap:14px;}
+    .mat-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px 22px;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;}
+    .mat-icon{width:44px;height:44px;border-radius:10px;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:20px;}
+    .mat-info h4{font-size:14px;font-weight:700;margin-bottom:3px;}
+    .mat-info p{font-size:12px;color:var(--mu);margin:0;}
+    .mat-time{text-align:right;white-space:nowrap;}
+    .mat-time .t{font-size:18px;font-weight:900;color:var(--g);}
+    .mat-time .tl{font-size:11px;color:var(--mu);}
+
+    .brand-box{background:var(--s1);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin:20px 0;}
+    .brand-box-header{background:var(--s2);border-bottom:1px solid var(--bd);padding:10px 16px;font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;}
+    .brand-box-body{padding:16px;}
+    .brand-row{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+    .brand-chip{display:flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:6px 10px;font-size:11px;color:var(--wh);}
+    .cdot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+
+    .sem-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;}
+    .sem-item{display:flex;align-items:flex-start;gap:10px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px;}
+    .sem-x{width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:var(--rd);font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+    .sem-txt{font-size:12px;line-height:1.4;}
+
+    .caps{background:var(--g);border-radius:12px;padding:28px 32px;text-align:center;margin:32px 0;}
+    .caps p{font-size:18px;font-weight:900;color:var(--bk);line-height:1.3;}
+
+    .result-banner{background:var(--gl);border:1px solid var(--gb);border-radius:12px;padding:22px 26px;margin:20px 0;}
+    .result-banner p{font-size:15px;font-weight:700;line-height:1.5;}
+    .result-banner p em{color:var(--g);font-style:normal;}
+
+    .cta-final{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:36px;text-align:center;}
+    .cta-kw{display:inline-block;background:var(--g);color:var(--bk);font-size:24px;font-weight:900;letter-spacing:.08em;padding:10px 30px;border-radius:8px;margin-bottom:16px;}
+    .cta-final h3{font-size:20px;font-weight:800;margin-bottom:6px;}
+    .cta-final .csub{color:var(--mu);font-size:13px;margin-bottom:22px;}
+    .cta-items{text-align:left;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+    .cta-item{display:flex;gap:10px;font-size:13px;}
+    .ca{color:var(--g);font-weight:700;flex-shrink:0;}
+    .cta-note{font-size:12px;color:var(--mu);border-top:1px solid var(--bd);padding-top:16px;}
+
+    .footer{display:flex;align-items:center;justify-content:space-between;padding:24px 64px;border-top:1px solid var(--bd);}
+    .footer .fb{display:flex;align-items:center;gap:7px;}
+    .footer .fb .d{width:7px;height:7px;border-radius:50%;background:var(--g);}
+    .footer .fb span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+    .footer .fc{font-size:11px;color:var(--mu);}
+
+    @media print{
+      body{background:#0A0A0A;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+      .pg{page-break-after:always;}
+      .mat-card,.tl-step,.chat-window{page-break-inside:avoid;}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+<!-- CAPA -->
+<div class="pg cover">
+  <div class="brand"><div class="brand-dot"></div><div class="brand-name">NexusMind</div></div>
+  <div class="cover-mid">
+    <div class="cover-badge">🎨 Você pediu · Aqui está</div>
+    <h1>Materiais de vendas<br><em>profissionais em minutos</em><br>com Claude Design</h1>
+    <p class="cover-sub">O método completo para gerar propostas, apresentações e landing pages sem designer, sem agência e sem Canva — só descrevendo o que você precisa.</p>
+    <div class="cover-pills">
+      <div class="pill"><span class="dot"></span>Prompts prontos para copiar</div>
+      <div class="pill"><span class="dot"></span>5 materiais de vendas</div>
+      <div class="pill"><span class="dot"></span>Passo a passo com prints</div>
+      <div class="pill"><span class="dot"></span>Identidade visual no Claude</div>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div>Preparado por <strong>Igor · NexusMind</strong></div>
+    <div>Material exclusivo · Quem comentou "DESIGN"</div>
+  </div>
+</div>
+
+<!-- PG 2 — O PROBLEMA -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">O problema</div></div>
+  <h2>Por que o material nunca fica pronto a tempo</h2>
+  <p class="sub">Antes de mostrar o método, entenda por que o processo atual trava o seu comercial.</p>
+  <div class="timeline">
+    <div class="tl-step">
+      <div class="tl-num">1</div>
+      <div class="tl-right">
+        <div class="tl-title">Você espera o designer ficar livre</div>
+        <div class="tl-desc">Você tem reunião em 2 dias. O designer está com 3 projetos na fila. O material que deveria vender chega depois que a oportunidade foi embora.</div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">2</div>
+      <div class="tl-right">
+        <div class="tl-title">Passa brief pra agência e aguarda 3 dias</div>
+        <div class="tl-desc">Quando a proposta chega, o prospect já recebeu a do concorrente. Você perdeu por processo, não por preço.</div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">3</div>
+      <div class="tl-right">
+        <div class="tl-title">Abre o Canva, perde 2 horas e odeia o resultado</div>
+        <div class="tl-desc">Você não é designer. Não tem que ser. Mas sem alternativa, gasta horas em algo que parece amador e ainda pede desculpa quando manda.</div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">4</div>
+      <div class="tl-right">
+        <div class="tl-title">Lead esfria enquanto você procura o template</div>
+        <div class="tl-desc">Cada hora fora do comercial é um lead esfriando. Claude Design resolve isso em minutos.</div>
+      </div>
+    </div>
+  </div>
+  <div class="callout">
+    <div class="callout-icon">⚡</div>
+    <div class="callout-body">
+      <h4>A virada</h4>
+      <p>Claude gera HTML e CSS completos. Você descreve em linguagem normal, ele entrega o arquivo visual pronto. Ajustes também em linguagem normal — sem tocar em código.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PG 3 — PASSO 1: IDENTIDADE VISUAL -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 1 de 4</div></div>
+  <h2>Ensine sua identidade visual ao Claude</h2>
+  <p class="sub">Antes de pedir qualquer material, dê ao Claude o contexto da sua marca. Você faz isso uma vez e cola no início de toda nova conversa.</p>
+
+  <div class="brand-box">
+    <div class="brand-box-header">Exemplo — Identidade NexusMind configurada</div>
+    <div class="brand-box-body">
+      <div class="brand-row">
+        <div class="brand-chip"><div class="cdot" style="background:#00C853"></div>#00C853 — verde principal</div>
+        <div class="brand-chip"><div class="cdot" style="background:#0A0A0A;border:1px solid #444"></div>#0A0A0A — fundo</div>
+        <div class="brand-chip"><div class="cdot" style="background:#FFFFFF;border:1px solid #444"></div>#FFFFFF — texto</div>
+      </div>
+      <div class="brand-row">
+        <div class="brand-chip">🔤 Fonte: Inter</div>
+        <div class="brand-chip">🏢 Empresa: NexusMind</div>
+        <div class="brand-chip">🎯 Tom: direto e técnico</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">Prompt de identidade visual — cole no início de toda conversa</span>
+      <span class="code-hint">campos em laranja = você substitui</span>
+    </div>
+    <pre><span class="cm">// Cole isso antes de pedir qualquer material</span>
+
+Antes de criar qualquer material, siga estas diretrizes da minha marca:
+
+EMPRESA: <span class="ph">[Nome da sua empresa]</span>
+SEGMENTO: <span class="ph">[Ex: consultoria de IA, agência, clínica, imobiliária]</span>
+
+CORES:
+- Principal: <span class="ph">[hex da cor principal, ex: #00C853]</span>
+- Fundo: <span class="ph">[ex: #0A0A0A (escuro) ou #FFFFFF (claro)]</span>
+- Texto: <span class="ph">[ex: #FFFFFF ou #1A1A1A]</span>
+- Destaque: <span class="ph">[ex: #F59E0B]</span>
+
+TIPOGRAFIA: <span class="ph">[fonte Google Fonts, ex: Inter, Poppins, Montserrat]</span>
+TOM DE VOZ: <span class="ph">[ex: direto e técnico / consultivo / formal]</span>
+
+SEMPRE que criar HTML/CSS:
+- Use essas cores exatas
+- Layout responsivo (funciona no celular)
+- Tipografia limpa, sem excesso de elementos decorativos
+- Botões na cor principal com texto em contraste
+
+Confirme que entendeu antes de começar.</pre>
+  </div>
+
+  <div class="chat-window">
+    <div class="chat-bar">
+      <div class="chat-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g2"></span></div>
+      <div class="chat-title">Claude · Nova conversa</div>
+    </div>
+    <div class="chat-body">
+      <div class="msg-user">
+        <div class="bubble-user">Antes de criar qualquer material, siga estas diretrizes: EMPRESA: NexusMind / COR PRINCIPAL: #00C853 / FUNDO: #0A0A0A / FONTE: Inter / TOM: direto e técnico...</div>
+      </div>
+      <div class="msg-claude">
+        <div class="claude-av">C</div>
+        <div class="bubble-claude"><strong>Identidade visual registrada!</strong><br><br>
+        ✓ Cor principal <span class="ci">#00C853</span> · Fundo <span class="ci">#0A0A0A</span> · Fonte Inter<br>
+        ✓ Layout responsivo, dark mode, tom direto<br><br>
+        Pode pedir o primeiro material — já entrego no padrão NexusMind.</div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <div class="chat-input-box">Agora me crie uma proposta comercial para...</div>
+      <div class="chat-send">↑</div>
+    </div>
+  </div>
+</div>
+
+<!-- PG 4 — PASSO 2: PROPOSTA COMERCIAL -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 2 de 4</div></div>
+  <h2>Gere sua proposta comercial em 12 minutos</h2>
+  <p class="sub">Copie o prompt abaixo, substitua os campos em laranja pelos dados do cliente e cole no Claude logo após configurar a identidade visual.</p>
+
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">Prompt — Proposta Comercial Personalizada</span>
+      <span class="code-hint">campos em laranja = você substitui</span>
+    </div>
+    <pre>Crie uma proposta comercial em HTML completo com as diretrizes da minha marca.
+
+CLIENTE: <span class="ph">[Nome da empresa cliente]</span>
+DECISOR: <span class="ph">[Nome e cargo de quem recebe]</span>
+SERVIÇO OFERTADO: <span class="ph">[O que você vende em 2-3 linhas]</span>
+DOR PRINCIPAL: <span class="ph">[O que o cliente relatou como problema]</span>
+INVESTIMENTO: <span class="ph">[Valor ou faixa de preço]</span>
+PRAZO: <span class="ph">[Ex: 30 dias após aprovação]</span>
+DIFERENCIAL: <span class="ph">[Por que você e não o concorrente]</span>
+
+A proposta deve ter:
+1. Capa com nome da empresa e data
+2. Entendimento da dor (personalizado, não genérico)
+3. Solução proposta com etapas claras
+4. Resultados esperados com métricas realistas
+5. Investimento e condições de pagamento
+6. Próximos passos após aprovação
+7. Rodapé com contato e botão "Quero avançar" (WhatsApp)
+
+Gere como HTML único, responsivo, pronto para abrir no Chrome e imprimir em PDF.</pre>
+  </div>
+
+  <div class="chat-window">
+    <div class="chat-bar">
+      <div class="chat-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g2"></span></div>
+      <div class="chat-title">Claude · Proposta Comercial</div>
+    </div>
+    <div class="chat-body">
+      <div class="msg-user">
+        <div class="bubble-user">Crie uma proposta comercial em HTML... CLIENTE: Clínica OdontoPlus / DECISOR: Ricardo Alves, CEO / SERVIÇO: Implementação de IA no agendamento e triagem de pacientes...</div>
+      </div>
+      <div class="msg-claude">
+        <div class="claude-av">C</div>
+        <div class="bubble-claude">Criando sua proposta no padrão NexusMind...
+          <div class="artifact">
+            <div class="artifact-bar">
+              <span class="artifact-label">📄 proposta-odontoplus.html</span>
+              <span class="artifact-type">HTML</span>
+            </div>
+            <div class="artifact-preview">&lt;!DOCTYPE html&gt;<br>&lt;html lang="pt-BR"&gt;<br>&lt;head&gt;<br>&nbsp;&nbsp;&lt;title&gt;Proposta · OdontoPlus · NexusMind&lt;/title&gt;<br>&nbsp;&nbsp;<span style="color:var(--am)">/* cores #00C853 + #0A0A0A aplicadas */</span><br>&lt;/head&gt;<br>&lt;body&gt; ... capa + seções ... &lt;/body&gt;</div>
+          </div>
+          <br>Pronta! ✓ Personalizada para Ricardo Alves &nbsp;✓ Dark mode &nbsp;✓ Botão WhatsApp &nbsp;✓ PDF-ready
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <h4>Como exportar para PDF</h4>
+      <p>Abra o arquivo HTML no Chrome → Cmd+P (Mac) ou Ctrl+P (Windows) → Destino: Salvar como PDF → ative "Gráficos de fundo" → Salvar. Pronto para enviar por e-mail ou WhatsApp.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PG 5 — PASSO 3: AJUSTES -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 3 de 4</div></div>
+  <h2>Ajuste em linguagem normal — sem tocar em código</h2>
+  <p class="sub">Se algo não ficou certo, não precisa editar HTML. Só diga o que quer mudar e o Claude corrige na hora.</p>
+
+  <div class="chat-window">
+    <div class="chat-bar">
+      <div class="chat-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g2"></span></div>
+      <div class="chat-title">Claude · Refinando a proposta</div>
+    </div>
+    <div class="chat-body">
+      <div class="msg-user">
+        <div class="bubble-user">O título ficou muito formal. Deixa mais direto. E coloca o investimento em destaque maior, com fundo verde.</div>
+      </div>
+      <div class="msg-claude">
+        <div class="claude-av">C</div>
+        <div class="bubble-claude">Feito! Atualizei o arquivo:<br><br>
+        ✓ Título reescrito no tom direto<br>
+        ✓ Seção de investimento com fundo <span class="ci">#00C853</span> e valor em 28px<br><br>
+        Mais algum ajuste?</div>
+      </div>
+      <div class="msg-user">
+        <div class="bubble-user">Adiciona uma seção de depoimentos antes do rodapé com 3 espaços em branco para eu preencher.</div>
+      </div>
+      <div class="msg-claude">
+        <div class="claude-av">C</div>
+        <div class="bubble-claude">Adicionado! 3 cards de depoimento com foto de placeholder e campos de texto para você preencher. Arquivo atualizado. ✓</div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <div class="chat-input-box">Muda a fonte dos títulos para bold maior...</div>
+      <div class="chat-send">↑</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px;margin-bottom:12px;">Comandos de ajuste que sempre funcionam</h3>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div class="callout" style="margin:0;">
+      <div class="callout-icon">✏️</div>
+      <div class="callout-body"><p><strong style="color:var(--wh)">"Reescreve o parágrafo X com tom mais próximo e menos formal"</strong> — Claude reescreve o texto mantendo o layout intacto.</p></div>
+    </div>
+    <div class="callout" style="margin:0;">
+      <div class="callout-icon">🎨</div>
+      <div class="callout-body"><p><strong style="color:var(--wh)">"Coloca o preço em destaque, fundo verde, número grande no centro"</strong> — Claude aplica o estilo sem você tocar em nada.</p></div>
+    </div>
+    <div class="callout" style="margin:0;">
+      <div class="callout-icon">🔗</div>
+      <div class="callout-body"><p><strong style="color:var(--wh)">"Coloca um botão 'Quero avançar' linkando para o meu WhatsApp"</strong> — Claude insere o botão com o link correto automaticamente.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PG 6 — OS 5 MATERIAIS -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 4 de 4</div></div>
+  <h2>Os 5 materiais de vendas para gerar agora</h2>
+  <p class="sub">Cada um tem um prompt específico na próxima página. Todos seguem a mesma lógica: identidade visual → prompt do material → ajuste em linguagem normal.</p>
+
+  <div class="mat-list">
+    <div class="mat-card">
+      <div class="mat-icon">📄</div>
+      <div class="mat-info">
+        <h4>Proposta Comercial Personalizada</h4>
+        <p>Capa + entendimento da dor + solução + investimento + próximos passos. Personalizada por cliente, pronta para PDF.</p>
+      </div>
+      <div class="mat-time"><div class="t">12min</div><div class="tl">do zero ao envio</div></div>
+    </div>
+    <div class="mat-card">
+      <div class="mat-icon">🖥️</div>
+      <div class="mat-info">
+        <h4>Landing Page de Evento ou Oferta</h4>
+        <p>Headline, benefícios, prova social, CTA e formulário. Responsiva, pronta para hospedar no GitHub Pages ou Vercel.</p>
+      </div>
+      <div class="mat-time"><div class="t">20min</div><div class="tl">do zero ao ar</div></div>
+    </div>
+    <div class="mat-card">
+      <div class="mat-icon">📊</div>
+      <div class="mat-info">
+        <h4>Apresentação de Vendas — 10 slides</h4>
+        <p>Problema → solução → prova → método → cases → investimento → próximos passos. HTML interativo com navegação.</p>
+      </div>
+      <div class="mat-time"><div class="t">8min</div><div class="tl">10 slides prontos</div></div>
+    </div>
+    <div class="mat-card">
+      <div class="mat-icon">📧</div>
+      <div class="mat-info">
+        <h4>E-mail de Follow-up Pós-reunião</h4>
+        <p>Recapitula a dor, reforça a solução, inclui próximos passos e link da proposta. Personalizado por prospect.</p>
+      </div>
+      <div class="mat-time"><div class="t">3min</div><div class="tl">por prospect</div></div>
+    </div>
+    <div class="mat-card">
+      <div class="mat-icon">📋</div>
+      <div class="mat-info">
+        <h4>One-Pager de Serviços</h4>
+        <p>Uma página com quem você é, o que resolve, para quem, resultados e contato. Perfeito para enviar no WhatsApp antes da reunião.</p>
+      </div>
+      <div class="mat-time"><div class="t">6min</div><div class="tl">uma página completa</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PG 7 — PROMPTS DOS 5 MATERIAIS -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Prompts prontos para copiar</div></div>
+  <h2>Copie, substitua e cole no Claude</h2>
+  <p class="sub">Após configurar a identidade visual no Passo 1, use qualquer um desses prompts diretamente.</p>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-label">Landing Page de Evento ou Oferta</span></div>
+    <pre>Crie uma landing page completa em HTML com as diretrizes da minha marca.
+
+EVENTO/OFERTA: <span class="ph">[Nome do evento ou oferta]</span>
+DATA: <span class="ph">[Ex: Quinta-feira, 25 de junho · 19h]</span>
+PÚBLICO: <span class="ph">[Para quem é — ex: donos de empresa B2B]</span>
+PRINCIPAL BENEFÍCIO: <span class="ph">[O que a pessoa ganha ao participar]</span>
+LINK DO CTA: <span class="ph">[Link do form, WhatsApp ou inscrição]</span>
+PROVA SOCIAL: <span class="ph">[Número de participantes ou resultado anterior]</span>
+
+Inclua: headline impactante, 3 benefícios, urgência, CTA em destaque,
+rodapé com contato. Responsiva e mobile-first.</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-label">Apresentação de Vendas — 10 slides</span></div>
+    <pre>Crie uma apresentação de vendas em HTML com as diretrizes da minha marca.
+
+EMPRESA: <span class="ph">[Seu nome/empresa]</span>
+SERVIÇO: <span class="ph">[O que você vende]</span>
+PÚBLICO: <span class="ph">[Para quem você vende]</span>
+DOR CENTRAL: <span class="ph">[O problema principal que resolve]</span>
+RESULTADO PRINCIPAL: <span class="ph">[O resultado que o cliente obtém]</span>
+CASE: <span class="ph">[Um resultado real que você já gerou]</span>
+
+Estrutura: 1.Capa 2.O problema 3.Por que agora 4.Nossa solução
+5.Como funciona 6.Cases 7.Por que nós 8.Investimento
+9.Próximos passos 10.Contato.
+Navegação com botões anterior/próximo. Responsiva.</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header"><span class="code-label">One-Pager de Serviços</span></div>
+    <pre>Crie um one-pager de serviços em HTML com as diretrizes da minha marca.
+
+EMPRESA: <span class="ph">[Seu nome/empresa]</span>
+O QUE FAZ: <span class="ph">[Em 1 linha: o que entrega e para quem]</span>
+3 SERVIÇOS: <span class="ph">[Liste os 3 principais com uma frase cada]</span>
+RESULTADO: <span class="ph">[O número ou transformação mais impactante]</span>
+CONTATO: <span class="ph">[WhatsApp, e-mail, LinkedIn]</span>
+
+Uma página só. Clean, sem excesso de texto.
+Botão de WhatsApp em destaque no final.</pre>
+  </div>
+</div>
+
+<!-- PG 8 — O QUE MUDA -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">O que muda no seu comercial</div></div>
+  <h2>Do zero ao material enviado em minutos</h2>
+
+  <div class="result-banner">
+    <p><em>Proposta em 12 minutos. Landing page em 20 minutos. Apresentação em 8 minutos.</em> Seu comercial para de esperar material e começa a enviar proposta enquanto o lead ainda está quente.</p>
+  </div>
+
+  <div class="sem-grid">
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem esperar fila de designer para tarefa operacional</div></div>
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem pagar agência para proposta que muda todo mês</div></div>
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem perder tarde no Canva para entregar algo amador</div></div>
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem lead esfriando enquanto você procura o template</div></div>
+  </div>
+
+  <div class="caps">
+    <p>SEU TIME COMERCIAL NÃO PODE TRAVAR EM MATERIAL.<br>IA RESOLVE ISSO EM MINUTOS.</p>
+  </div>
+
+  <h3 style="margin-bottom:12px;">Dica final: salve seus prompts</h3>
+  <div class="callout">
+    <div class="callout-icon">💾</div>
+    <div class="callout-body">
+      <h4>Crie um arquivo "prompts-comerciais.txt" no computador</h4>
+      <p>Cole o prompt de identidade visual + os prompts dos 5 materiais. Quando precisar de algo novo, abra o Claude, cole a identidade e o prompt do material. Em 10 minutos o arquivo está pronto.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PG 9 — CTA FINAL -->
+<div class="pg" style="display:flex;flex-direction:column;justify-content:center;min-height:70vh;">
+  <div class="cta-final">
+    <div class="cta-kw">DESIGN</div>
+    <h3>Comece agora — leva 10 minutos</h3>
+    <p class="csub">Abra o Claude, configure a identidade visual e peça o primeiro material. Se travar em algum ponto, me chama no LinkedIn.</p>
+    <div class="cta-items">
+      <div class="cta-item"><span class="ca">01</span> Abra claude.ai no navegador ou app</div>
+      <div class="cta-item"><span class="ca">02</span> Cole o prompt de identidade visual (Passo 1) com os dados da sua marca</div>
+      <div class="cta-item"><span class="ca">03</span> Cole o prompt do material que você precisa primeiro</div>
+      <div class="cta-item"><span class="ca">04</span> Ajuste em linguagem normal até ficar certo</div>
+      <div class="cta-item"><span class="ca">05</span> Chrome → Cmd+P → Salvar como PDF → Enviar para o lead</div>
+    </div>
+    <div class="cta-note">
+      Dúvida em qualquer etapa? Me chama no LinkedIn — <strong style="color:var(--wh)">Igor · NexusMind</strong><br>
+      Quero ver o primeiro material que você gerar.
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="fb"><div class="d"></div><span>NexusMind</span></div>
+  <div class="fc">Material exclusivo · Não compartilhe · © 2025</div>
+</div>
+
+</div>
+</body>
+</html>
