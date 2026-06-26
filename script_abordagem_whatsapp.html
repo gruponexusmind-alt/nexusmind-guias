@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Script de Abordagem WhatsApp | NexusMind</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --g:#00C853;--gl:rgba(0,200,83,.1);--gb:rgba(0,200,83,.25);
+      --bk:#0A0A0A;--s1:#111;--s2:#191919;--bd:#2A2A2A;
+      --wh:#FFF;--mu:#888;--mu2:#555;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bk);color:var(--wh);font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:48px 24px;-webkit-font-smoothing:antialiased;}
+
+    .brand{display:flex;align-items:center;gap:8px;margin-bottom:40px;}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--g);}
+    .brand-name{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--wh);}
+
+    .container{width:100%;max-width:640px;display:flex;flex-direction:column;gap:20px;}
+
+    .header{text-align:center;margin-bottom:8px;}
+    .badge{display:inline-flex;align-items:center;gap:6px;background:var(--gl);border:1px solid var(--gb);color:var(--g);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:16px;}
+    h1{font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-bottom:8px;}
+    h1 em{color:var(--g);font-style:normal;}
+    .sub{font-size:13px;color:var(--mu);line-height:1.6;}
+
+    /* WHATSAPP MOCKUP */
+    .wa-window{background:#0B141A;border-radius:16px;overflow:hidden;border:1px solid #1F2C34;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+    .wa-header{background:#202C33;padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #2A3942;}
+    .wa-back{color:#aaa;font-size:18px;margin-right:2px;}
+    .wa-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--g),#005C24);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;flex-shrink:0;}
+    .wa-info{flex:1;}
+    .wa-name{font-size:14px;font-weight:700;color:#E9EDEF;}
+    .wa-status{font-size:11px;color:#8696A0;}
+    .wa-icons{display:flex;gap:16px;color:#8696A0;font-size:16px;}
+
+    .wa-body{padding:20px 16px;display:flex;flex-direction:column;gap:6px;background:#0B141A;min-height:200px;}
+    .wa-date{text-align:center;margin:4px 0 10px;}
+    .wa-date span{background:#182229;color:#8696A0;font-size:11px;padding:4px 10px;border-radius:8px;}
+
+    .bubble{max-width:88%;padding:10px 14px 8px;border-radius:8px;font-size:13px;line-height:1.55;position:relative;}
+    .bubble.sent{background:#005C4B;align-self:flex-end;border-radius:8px 0 8px 8px;color:#E9EDEF;}
+    .bubble.sent::after{content:'';position:absolute;top:0;right:-8px;width:0;height:0;border-left:8px solid #005C4B;border-bottom:8px solid transparent;}
+    .bubble-time{font-size:10px;color:rgba(255,255,255,.45);text-align:right;margin-top:4px;}
+    .bubble-time .ticks{color:#53BDEB;}
+    .ph{color:#7FD9FF;font-style:italic;}
+
+    .wa-input{background:#202C33;padding:10px 14px;display:flex;align-items:center;gap:10px;border-top:1px solid #2A3942;}
+    .wa-input-box{flex:1;background:#2A3942;border-radius:20px;padding:9px 14px;font-size:13px;color:#8696A0;}
+    .wa-send{width:40px;height:40px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+
+    /* SCRIPT CARD */
+    .script-card{background:var(--s1);border:1px solid var(--bd);border-radius:14px;overflow:hidden;}
+    .script-header{background:var(--s2);border-bottom:1px solid var(--bd);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+    .script-label{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;}
+    .copy-btn{display:flex;align-items:center;gap:6px;background:var(--gl);border:1px solid var(--gb);color:var(--g);font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;cursor:pointer;transition:background .15s;}
+    .copy-btn:hover{background:var(--gb);}
+    .script-body{padding:22px 24px;font-size:14px;line-height:1.8;color:var(--wh);}
+    .script-body .ph-tag{color:var(--g);font-weight:700;}
+    .script-body .note{color:var(--mu);font-size:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--bd);}
+
+    /* TIPS */
+    .tips{display:flex;flex-direction:column;gap:10px;}
+    .tip{display:flex;gap:12px;background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;align-items:flex-start;}
+    .tip-icon{font-size:16px;flex-shrink:0;margin-top:1px;}
+    .tip-body{font-size:13px;line-height:1.55;}
+    .tip-body strong{color:var(--g);display:block;margin-bottom:2px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;}
+
+    .footer-note{text-align:center;font-size:12px;color:var(--mu2);margin-top:16px;}
+    .footer-note span{color:var(--mu);}
+  </style>
+</head>
+<body>
+
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div class="brand-name">NexusMind</div>
+  </div>
+
+  <div class="container">
+
+    <div class="header">
+      <div class="badge">💬 SDR · WhatsApp</div>
+      <h1>Script de <em>abordagem</em><br>via WhatsApp</h1>
+      <p class="sub">Use esse script para iniciar a conversa com prospects frios. Personalize os campos em verde antes de enviar.</p>
+    </div>
+
+    <!-- MOCKUP WHATSAPP -->
+    <div class="wa-window">
+      <div class="wa-header">
+        <div class="wa-back">←</div>
+        <div class="wa-avatar">F</div>
+        <div class="wa-info">
+          <div class="wa-name">Fulano da Silva</div>
+          <div class="wa-status">online</div>
+        </div>
+        <div class="wa-icons">📞 ⋮</div>
+      </div>
+      <div class="wa-body">
+        <div class="wa-date"><span>Hoje</span></div>
+        <div class="bubble sent">
+          Oi, <span class="ph">[Nome]</span>! Tudo bem?<br><br>
+          Vim te perguntar — o que está acontecendo com o teu <span class="ph">[negócio/produto]</span>? Você está conseguindo gerar leads através dele?
+          <div class="bubble-time">10:26 <span class="ticks">✓✓</span></div>
+        </div>
+        <div class="bubble sent">
+          A gente está conseguindo gerar resultado aqui via conteúdo e sentiu uma oportunidade.<br><br>
+          O que você acha de a gente marcar um bate-papo rápido para explicar o que a gente tem feito?
+          <div class="bubble-time">10:26 <span class="ticks">✓✓</span></div>
+        </div>
+        <div class="bubble sent">
+          Cada perfil é diferente, mas confia — a gente vai te ajudar. O que você acha? 🚀
+          <div class="bubble-time">10:27 <span class="ticks">✓✓</span></div>
+        </div>
+      </div>
+      <div class="wa-input">
+        <div class="wa-input-box">Mensagem</div>
+        <div class="wa-send">🎤</div>
+      </div>
+    </div>
+
+    <!-- SCRIPT PARA COPIAR -->
+    <div class="script-card">
+      <div class="script-header">
+        <span class="script-label">Texto pronto para copiar</span>
+        <button class="copy-btn" onclick="copyScript()">📋 Copiar</button>
+      </div>
+      <div class="script-body" id="script-text">
+        Oi, <span class="ph-tag">[Nome]</span>! Tudo bem?<br><br>
+        Vim te perguntar — o que está acontecendo com o teu <span class="ph-tag">[negócio/produto]</span>? Você está conseguindo gerar leads através dele?<br><br>
+        A gente está conseguindo gerar resultado aqui via conteúdo e sentiu uma oportunidade. O que você acha de a gente marcar um bate-papo rápido para explicar o que a gente tem feito?<br><br>
+        Cada perfil é diferente, mas confia — a gente vai te ajudar. O que você acha? 🚀
+        <div class="note">💡 Substitua <strong style="color:var(--g)">[Nome]</strong> e <strong style="color:var(--g)">[negócio/produto]</strong> antes de enviar. Envie as 3 mensagens em sequência, não tudo de uma vez.</div>
+      </div>
+    </div>
+
+    <!-- DICAS -->
+    <div class="tips">
+      <div class="tip">
+        <div class="tip-icon">⏱️</div>
+        <div class="tip-body"><strong>Timing</strong>Envie entre 9h–11h ou 14h–17h. Evite segunda de manhã e sexta de tarde.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">✂️</div>
+        <div class="tip-body"><strong>3 mensagens separadas</strong>Não mande tudo num bloco. Mensagens curtas em sequência parecem mais humanas e têm maior taxa de resposta.</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🎯</div>
+        <div class="tip-body"><strong>Personalize o campo em verde</strong>Quanto mais específico o [negócio/produto], maior a chance de resposta. "Sua clínica" converte mais que "seu negócio".</div>
+      </div>
+      <div class="tip">
+        <div class="tip-icon">🔁</div>
+        <div class="tip-body"><strong>Follow-up em 48h sem resposta</strong>Se não responder, mande um áudio curto (30s) se apresentando. Áudio tem taxa de abertura muito maior que texto frio.</div>
+      </div>
+    </div>
+
+    <div class="footer-note">© 2025 NexusMind · <span>Igor</span> · Uso interno</div>
+
+  </div>
+
+  <script>
+    function copyScript() {
+      const text = `Oi, [Nome]! Tudo bem?\n\nVim te perguntar — o que está acontecendo com o teu [negócio/produto]? Você está conseguindo gerar leads através dele?\n\nA gente está conseguindo gerar resultado aqui via conteúdo e sentiu uma oportunidade. O que você acha de a gente marcar um bate-papo rápido para explicar o que a gente tem feito?\n\nCada perfil é diferente, mas confia — a gente vai te ajudar. O que você acha? 🚀`;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = '✅ Copiado!';
+        setTimeout(() => btn.innerHTML = '📋 Copiar', 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
