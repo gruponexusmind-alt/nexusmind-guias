@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Follow-up que Fecha com Claude | NexusMind</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --g:#00C853;--gl:rgba(0,200,83,.1);--gb:rgba(0,200,83,.25);
+      --bk:#0A0A0A;--s1:#111;--s2:#191919;--bd:#2A2A2A;
+      --wh:#FFF;--mu:#888;--mu2:#555;--rd:#EF4444;--am:#F59E0B;
+      --cb:#1A1A2E;--cm:#16213E;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bk);color:var(--wh);font-family:'Inter',sans-serif;font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+    .page{max-width:794px;margin:0 auto;}
+    .pg{padding:64px;border-bottom:1px solid var(--bd);page-break-after:always;}
+    .pg:last-child{border-bottom:none;}
+
+    .brand{display:flex;align-items:center;gap:8px;}
+    .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--g);}
+    .brand-name{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+
+    /* COVER */
+    .cover{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+    .cover::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,83,.14) 0%,transparent 65%);pointer-events:none;}
+    .cover::after{content:'';position:absolute;bottom:-150px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,200,83,.06) 0%,transparent 65%);pointer-events:none;}
+    .cover-mid{padding:60px 0 40px;position:relative;z-index:1;}
+    .cover-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gl);border:1px solid var(--gb);color:var(--g);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:28px;}
+    .cover h1{font-size:46px;font-weight:900;line-height:1.07;letter-spacing:-.03em;margin-bottom:20px;}
+    .cover h1 em{color:var(--g);font-style:normal;}
+    .cover-sub{font-size:16px;color:var(--mu);max-width:500px;line-height:1.7;margin-bottom:44px;}
+    .cover-pills{display:flex;gap:10px;flex-wrap:wrap;}
+    .pill{display:inline-flex;align-items:center;gap:6px;background:var(--s1);border:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--mu);padding:6px 14px;border-radius:20px;}
+    .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--g);}
+    .cover-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bd);padding-top:24px;font-size:12px;color:var(--mu);}
+    .cover-footer strong{color:var(--wh);}
+
+    .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+    .ey-line{width:22px;height:2px;background:var(--g);flex-shrink:0;}
+    .ey-txt{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g);}
+
+    h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px;line-height:1.2;}
+    h3{font-size:17px;font-weight:700;margin-bottom:10px;}
+    .sub{color:var(--mu);font-size:13px;margin-bottom:28px;max-width:560px;}
+
+    .callout{background:var(--gl);border:1px solid var(--gb);border-radius:10px;padding:18px 22px;display:flex;gap:12px;margin:20px 0;}
+    .callout-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+    .callout-body h4{font-size:13px;font-weight:700;color:var(--g);margin-bottom:4px;}
+    .callout-body p{font-size:13px;color:var(--mu);margin:0;}
+
+    /* TIMELINE */
+    .timeline{display:flex;flex-direction:column;}
+    .tl-step{display:flex;gap:18px;position:relative;}
+    .tl-step:not(:last-child)::after{content:'';position:absolute;left:17px;top:42px;bottom:0;width:2px;background:var(--bd);}
+    .tl-num{width:36px;height:36px;border-radius:50%;background:var(--g);color:var(--bk);font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;}
+    .tl-right{padding-bottom:32px;flex:1;}
+    .tl-title{font-size:15px;font-weight:800;margin-top:7px;margin-bottom:5px;}
+    .tl-desc{font-size:13px;color:var(--mu);line-height:1.6;}
+
+    /* CLAUDE CHAT MOCKUP */
+    .chat-window{background:var(--cb);border:1px solid #2A2A4A;border-radius:14px;overflow:hidden;margin:20px 0;}
+    .chat-bar{background:#0F0F23;border-bottom:1px solid #2A2A4A;padding:12px 18px;display:flex;align-items:center;gap:10px;}
+    .chat-dots{display:flex;gap:6px;}
+    .chat-dots span{width:10px;height:10px;border-radius:50%;display:block;}
+    .dot-r{background:#EF4444;}.dot-y{background:#F59E0B;}.dot-g2{background:#22C55E;}
+    .chat-title{font-size:12px;color:#8080C0;font-weight:600;margin-left:8px;}
+    .chat-body{padding:20px;display:flex;flex-direction:column;gap:14px;}
+    .msg-user{display:flex;justify-content:flex-end;}
+    .bubble-user{background:#3B3B8A;border-radius:12px 12px 2px 12px;padding:12px 16px;max-width:85%;font-size:13px;line-height:1.6;color:#E0E0FF;}
+    .msg-claude{display:flex;gap:10px;align-items:flex-start;}
+    .claude-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#CC785C,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;margin-top:2px;}
+    .bubble-claude{background:var(--cm);border:1px solid #2A2A4A;border-radius:2px 12px 12px 12px;padding:12px 16px;flex:1;font-size:13px;line-height:1.7;color:#C8C8E8;}
+    .bubble-claude strong{color:#E0E0FF;}
+    .ci{background:#0A0A20;color:#7FD77F;font-family:'JetBrains Mono',monospace;font-size:11px;padding:1px 5px;border-radius:3px;}
+    .chat-input{background:#0F0F23;border-top:1px solid #2A2A4A;padding:12px 16px;display:flex;gap:10px;align-items:center;}
+    .chat-input-box{flex:1;background:#1A1A3A;border:1px solid #3A3A6A;border-radius:8px;padding:8px 12px;font-size:12px;color:#8080C0;}
+    .chat-send{width:30px;height:30px;border-radius:8px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;color:var(--bk);font-weight:900;}
+
+    /* CODE */
+    .code-wrap{background:var(--bk);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin:16px 0;}
+    .code-header{background:var(--s2);border-bottom:1px solid var(--bd);padding:9px 16px;display:flex;justify-content:space-between;align-items:center;}
+    .code-label{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.1em;}
+    .copy-btn{display:flex;align-items:center;gap:5px;background:var(--gl);border:1px solid var(--gb);color:#00A040;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;cursor:pointer;}
+    pre{padding:18px;font-size:12px;line-height:1.8;color:#a8d8a8;font-family:'JetBrains Mono',monospace;white-space:pre-wrap;word-break:break-word;}
+    pre .ph{color:var(--am);font-style:italic;}
+    pre .cm{color:var(--mu2);}
+
+    /* TOM CARDS */
+    .tom-grid{display:flex;flex-direction:column;gap:14px;margin-top:4px;}
+    .tom-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;overflow:hidden;}
+    .tom-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--bd);background:var(--s2);}
+    .tom-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;}
+    .tom-tag.proximo{color:#60A5FA;}
+    .tom-tag.formal{color:var(--am);}
+    .tom-tag.urgencia{color:var(--rd);}
+    .tom-body{padding:18px 20px;font-size:13px;line-height:1.8;color:var(--wh);}
+    .tom-ph{color:var(--g);font-weight:700;}
+
+    /* SEM */
+    .sem-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;}
+    .sem-item{display:flex;align-items:flex-start;gap:10px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px;}
+    .sem-x{width:18px;height:18px;border-radius:50%;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:var(--rd);font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+    .sem-txt{font-size:12px;line-height:1.4;}
+
+    /* CAPS */
+    .caps{background:var(--g);border-radius:12px;padding:28px 32px;text-align:center;margin:32px 0;}
+    .caps p{font-size:18px;font-weight:900;color:var(--bk);line-height:1.3;}
+
+    /* RESULT */
+    .result-banner{background:var(--gl);border:1px solid var(--gb);border-radius:12px;padding:22px 26px;margin:20px 0;}
+    .result-banner p{font-size:15px;font-weight:700;line-height:1.5;}
+    .result-banner p em{color:var(--g);font-style:normal;}
+
+    /* CTA */
+    .cta-final{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:36px;text-align:center;}
+    .igor-avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--g),#005C24);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:var(--bk);margin:0 auto 16px;}
+    .igor-name{font-size:18px;font-weight:800;margin-bottom:4px;}
+    .igor-role{font-size:13px;color:var(--mu);margin-bottom:20px;line-height:1.6;max-width:420px;margin-left:auto;margin-right:auto;}
+    .igor-stat{display:inline-flex;align-items:center;gap:6px;background:var(--gl);border:1px solid var(--gb);color:var(--g);font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;margin-bottom:24px;}
+    .cta-btn{display:inline-block;background:var(--g);color:var(--bk);font-size:15px;font-weight:900;padding:14px 36px;border-radius:10px;text-decoration:none;letter-spacing:-.01em;margin-bottom:16px;}
+    .cta-sub{font-size:12px;color:var(--mu);line-height:1.6;}
+    .cta-sub strong{color:var(--wh);}
+
+    /* FOOTER */
+    .footer{display:flex;align-items:center;justify-content:space-between;padding:24px 64px;border-top:1px solid var(--bd);}
+    .footer .fb{display:flex;align-items:center;gap:7px;}
+    .footer .fb .d{width:7px;height:7px;border-radius:50%;background:var(--g);}
+    .footer .fb span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+    .footer .fc{font-size:11px;color:var(--mu);}
+
+    @media print{
+      body{background:#0A0A0A;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+      .pg{page-break-after:always;}
+      .tl-step,.chat-window,.tom-card{page-break-inside:avoid;}
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+<!-- CAPA -->
+<div class="pg cover">
+  <div class="brand"><div class="brand-dot"></div><div class="brand-name">NexusMind</div></div>
+  <div class="cover-mid">
+    <div class="cover-badge">📩 Você pediu · Aqui está</div>
+    <h1>Follow-up que<br><em>fecha deal</em><br>com Claude</h1>
+    <p class="cover-sub">O método completo para escrever follow-ups personalizados em 3 minutos — citando exatamente o que o prospect disse na reunião.</p>
+    <div class="cover-pills">
+      <div class="pill"><span class="dot"></span>Prompt exato para copiar</div>
+      <div class="pill"><span class="dot"></span>3 variações de tom prontas</div>
+      <div class="pill"><span class="dot"></span>Passo a passo com prints</div>
+      <div class="pill"><span class="dot"></span>Como passar anotações ao Claude</div>
+    </div>
+  </div>
+  <div class="cover-footer">
+    <div>Preparado por <strong>Igor Miguel · NexusMind</strong></div>
+    <div>Material exclusivo · Quem comentou "FOLLOWUP"</div>
+  </div>
+</div>
+
+<!-- PG 2 — O PROBLEMA -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">O problema</div></div>
+  <h2>Por que o follow-up fraco mata deals bons</h2>
+  <p class="sub">A reunião foi bem. O prospect estava interessado. E então o deal esfriou. O problema quase nunca é o produto — é o acompanhamento.</p>
+
+  <div class="timeline">
+    <div class="tl-step">
+      <div class="tl-num">1</div>
+      <div class="tl-right">
+        <div class="tl-title">"E aí, você teve tempo de pensar?"</div>
+        <div class="tl-desc">O follow-up mais comum do mercado. Não lembra o que foi discutido, não cria urgência, não avança o deal. Só pressiona sem valor.</div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">2</div>
+      <div class="tl-right">
+        <div class="tl-title">Mesmo texto para todos os prospects</div>
+        <div class="tl-desc">O prospect percebe que é uma mensagem copiada. Sente que é mais um na fila. A confiança cai, a resposta não vem.</div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">3</div>
+      <div class="tl-right">
+        <div class="tl-title">Manda 4 dias depois "pra não parecer ansioso"</div>
+        <div class="tl-desc">O concorrente que mandou no dia seguinte já estava na conversa. Velocidade no follow-up é diferencial — não fraqueza.</div>
+      </div>
+    </div>
+    <div class="tl-step">
+      <div class="tl-num">4</div>
+      <div class="tl-right">
+        <div class="tl-title">Deal fica "em avaliação" para sempre</div>
+        <div class="tl-desc">Sem próximos passos claros, sem data definida, sem compromisso. O prospect adia e o closer perde o controle do pipeline.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">⚡</div>
+    <div class="callout-body">
+      <h4>A virada</h4>
+      <p>Claude lê suas anotações da reunião e escreve um follow-up citando a dor específica que o prospect mencionou, com próximos passos claros. 3 minutos. Parece que você passou 1 hora escrevendo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PG 3 — PASSO 1: COMO PASSAR AS ANOTAÇÕES -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 1 de 3</div></div>
+  <h2>Passe as anotações da reunião para o Claude</h2>
+  <p class="sub">Você não precisa de nada sofisticado. Um bloco de texto com o que foi discutido já é suficiente para o Claude gerar um follow-up personalizado e cirúrgico.</p>
+
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">Template de anotação de reunião — cole no Claude</span>
+    </div>
+    <pre><span class="cm">// Cole isso no início da conversa com o Claude</span>
+
+PROSPECT: <span class="ph">[Nome e empresa]</span>
+CARGO: <span class="ph">[Cargo do decisor]</span>
+DATA DA REUNIÃO: <span class="ph">[Data]</span>
+DURAÇÃO: <span class="ph">[Ex: 35 minutos]</span>
+
+O QUE ELE DISSE QUE ESTÁ TRAVANDO:
+<span class="ph">[Cole aqui as falas e dores que o prospect mencionou durante a call]</span>
+
+O QUE APRESENTEI:
+<span class="ph">[Resumo do que você mostrou ou propôs]</span>
+
+REAÇÃO DELE:
+<span class="ph">[Como ele reagiu — animado, com dúvida, pediu proposta, etc.]</span>
+
+PRÓXIMO PASSO COMBINADO:
+<span class="ph">[Ex: "vai avaliar até sexta" / "quer ver proposta" / "precisa falar com sócio"]</span>
+
+OBJEÇÃO PRINCIPAL (se tiver):
+<span class="ph">[Ex: preço, timing, precisar de aprovação]</span></pre>
+  </div>
+
+  <div class="chat-window">
+    <div class="chat-bar">
+      <div class="chat-dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g2"></span></div>
+      <div class="chat-title">Claude · Follow-up</div>
+    </div>
+    <div class="chat-body">
+      <div class="msg-user">
+        <div class="bubble-user">PROSPECT: Ricardo Alves, OdontoPlus / CARGO: CEO / O QUE TRAVANDO: "Tenho dificuldade de saber quais leads realmente têm perfil"... / PRÓXIMO PASSO: vai avaliar até sexta...</div>
+      </div>
+      <div class="msg-claude">
+        <div class="claude-av">C</div>
+        <div class="bubble-claude"><strong>Anotações recebidas!</strong> Identifiquei a dor principal do Ricardo: <span class="ci">qualificação de leads</span>.<br><br>
+        Posso gerar 3 versões de follow-up: próximo, formal e com urgência. Qual você quer primeiro — ou gero os 3 de uma vez?</div>
+      </div>
+      <div class="msg-user">
+        <div class="bubble-user">Gera os 3 de uma vez</div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <div class="chat-input-box">Qual tom você prefere para este prospect?</div>
+      <div class="chat-send">↑</div>
+    </div>
+  </div>
+</div>
+
+<!-- PG 4 — PASSO 2: O PROMPT EXATO -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 2 de 3</div></div>
+  <h2>O prompt exato para gerar o follow-up</h2>
+  <p class="sub">Após colar as anotações, use este prompt. Claude vai escrever um follow-up que parece que você passou 1 hora redigindo.</p>
+
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">Prompt — Follow-up pós-reunião</span>
+      <button class="copy-btn" onclick="cp(this,'p1')">📋 Copiar</button>
+    </div>
+    <pre id="p1">Com base nas anotações da reunião acima, escreva um follow-up
+para enviar por WhatsApp ou e-mail.
+
+O follow-up deve:
+1. Abrir mencionando algo específico que ELE disse (não algo genérico)
+2. Reforçar a dor principal que ele mencionou com as próprias palavras dele
+3. Conectar essa dor à solução que apresentei de forma direta
+4. Deixar o próximo passo 100% claro — data, ação, responsável
+5. Terminar com uma pergunta simples que exige resposta de 1 palavra
+
+Tom: <span class="ph">[próximo / formal / urgência]</span>
+Tamanho: máximo 8 linhas — objetivo é ele responder, não ler um livro.
+
+Escreva em português brasileiro, sem formalidade excessiva.</pre>
+  </div>
+
+  <div class="callout">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <h4>Dica de ouro</h4>
+      <p>Peça os 3 tons de uma vez: "Gera 3 versões — próximo, formal e urgência." Você escolhe qual se encaixa melhor no perfil do prospect. Leva o mesmo tempo, mas você tem opção.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PG 5 — PASSO 3: 3 VARIAÇÕES DE TOM -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">Passo 3 de 3</div></div>
+  <h2>3 variações de tom — prontas para copiar</h2>
+  <p class="sub">Use como base. Substitua os campos em verde antes de enviar. Adapte para o perfil do seu prospect.</p>
+
+  <div class="tom-grid">
+
+    <div class="tom-card">
+      <div class="tom-header">
+        <span class="tom-tag proximo">💬 Tom Próximo — WhatsApp / LinkedIn DM</span>
+        <button class="copy-btn" onclick="cp(this,'t1')">📋 Copiar</button>
+      </div>
+      <div class="tom-body" id="t1">
+        Oi <span class="tom-ph">[Nome]</span>, boa tarde!<br><br>
+        Fiquei pensando no que você falou sobre <span class="tom-ph">[dor específica mencionada]</span>. Isso é exatamente o que a gente resolve na primeira fase.<br><br>
+        Preparei uma proposta focada nisso. Você consegue dar uma olhada até <span class="tom-ph">[data]</span>? Posso te mandar por aqui mesmo.<br><br>
+        Topa?
+      </div>
+    </div>
+
+    <div class="tom-card">
+      <div class="tom-header">
+        <span class="tom-tag formal">📧 Tom Formal — E-mail corporativo</span>
+        <button class="copy-btn" onclick="cp(this,'t2')">📋 Copiar</button>
+      </div>
+      <div class="tom-body" id="t2">
+        Olá <span class="tom-ph">[Nome]</span>,<br><br>
+        Agradeço pelo tempo na nossa conversa de <span class="tom-ph">[data]</span>. Conforme alinhado, estou encaminhando a proposta com foco em <span class="tom-ph">[dor específica]</span> — que você mencionou como principal ponto de atenção no momento.<br><br>
+        A proposta está estruturada em <span class="tom-ph">[X etapas]</span>, com início previsto para <span class="tom-ph">[data/semana]</span>.<br><br>
+        Fico à disposição para esclarecer qualquer ponto. Qual seria o melhor horário para uma conversa rápida na <span class="tom-ph">[dia da semana]</span>?
+      </div>
+    </div>
+
+    <div class="tom-card">
+      <div class="tom-header">
+        <span class="tom-tag urgencia">🔴 Tom Urgência — Deal em risco ou janela fechando</span>
+        <button class="copy-btn" onclick="cp(this,'t3')">📋 Copiar</button>
+      </div>
+      <div class="tom-body" id="t3">
+        <span class="tom-ph">[Nome]</span>, só um segundo.<br><br>
+        Você mencionou que <span class="tom-ph">[dor/problema específico]</span> está impactando direto o resultado agora. A gente tem <span class="tom-ph">[1 vaga / 2 vagas]</span> abertas para início em <span class="tom-ph">[mês]</span> — e esse parece ser exatamente o seu momento.<br><br>
+        Se fizer sentido avançar, posso garantir sua vaga hoje. Caso contrário, tudo bem — próxima turma é em <span class="tom-ph">[mês seguinte]</span>.<br><br>
+        Faz sentido conversarmos essa semana?
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PG 6 — O QUE MUDA -->
+<div class="pg">
+  <div class="eyebrow"><div class="ey-line"></div><div class="ey-txt">O que muda no seu pipeline</div></div>
+  <h2>Do "e aí, pensou?" para follow-up cirúrgico</h2>
+
+  <div class="result-banner">
+    <p><em>3 minutos por follow-up. 30 prospects na semana. Cada um com mensagem personalizada citando o que ele disse na reunião.</em> Nenhum deal esfria por falta de acompanhamento de qualidade.</p>
+  </div>
+
+  <div class="sem-grid">
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem "e aí, pensou?" que não avança deal</div></div>
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem copiar o mesmo texto para todo prospect</div></div>
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem esperar 4 dias "pra não parecer ansioso"</div></div>
+    <div class="sem-item"><div class="sem-x">✕</div><div class="sem-txt">Sem deal parado em "vou pensar" para sempre</div></div>
+  </div>
+
+  <div class="caps">
+    <p>FOLLOW-UP FRACO É ONDE OS DEALS VÃO MORRER.<br>IA RESOLVE ISSO EM 3 MINUTOS.</p>
+  </div>
+</div>
+
+<!-- PG 7 — CTA IGOR -->
+<div class="pg" style="display:flex;flex-direction:column;justify-content:center;min-height:70vh;">
+  <div class="cta-final">
+    <div class="igor-avatar">I</div>
+    <div class="igor-name">Igor Miguel</div>
+    <div class="igor-role">Ajudo empresas B2B a gerarem de 10 a 20 reuniões qualificadas por semana no LinkedIn — sem tráfego pago ou cold DM — usando o Método Demanda Infinita®.</div>
+    <div class="igor-stat">✦ 50+ fundadores já transformaram seu LinkedIn</div>
+
+    <p style="font-size:14px;color:var(--mu);margin-bottom:20px;line-height:1.7;">
+      Follow-up bom fecha deal. Mas o deal começa antes — na geração de reuniões qualificadas.<br>
+      Se você quer de <strong style="color:var(--wh)">10 a 20 reuniões por semana</strong> chegando pelo LinkedIn de forma orgânica, é sobre isso que a gente conversa.
+    </p>
+
+    <a class="cta-btn" href="https://www.linkedin.com/in/igor-miguel-nexusmind/" target="_blank">Agende um bate-papo comigo →</a>
+
+    <div class="cta-sub">
+      Conversa de 30 minutos · Sem compromisso · Só para empresas B2B<br>
+      <strong>linkedin.com/in/igor-miguel-nexusmind</strong>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="fb"><div class="d"></div><span>NexusMind</span></div>
+  <div class="fc">Material exclusivo · Não compartilhe · © 2025</div>
+</div>
+
+</div>
+
+<script>
+  const raw = {
+    p1: `Com base nas anotações da reunião acima, escreva um follow-up para enviar por WhatsApp ou e-mail.\n\nO follow-up deve:\n1. Abrir mencionando algo específico que ELE disse (não algo genérico)\n2. Reforçar a dor principal que ele mencionou com as próprias palavras dele\n3. Conectar essa dor à solução que apresentei de forma direta\n4. Deixar o próximo passo 100% claro — data, ação, responsável\n5. Terminar com uma pergunta simples que exige resposta de 1 palavra\n\nTom: [próximo / formal / urgência]\nTamanho: máximo 8 linhas.\n\nEscreva em português brasileiro, sem formalidade excessiva.`,
+    t1: `Oi [Nome], boa tarde!\n\nFiquei pensando no que você falou sobre [dor específica mencionada]. Isso é exatamente o que a gente resolve na primeira fase.\n\nPreparei uma proposta focada nisso. Você consegue dar uma olhada até [data]? Posso te mandar por aqui mesmo.\n\nTopa?`,
+    t2: `Olá [Nome],\n\nAgradeço pelo tempo na nossa conversa de [data]. Conforme alinhado, estou encaminhando a proposta com foco em [dor específica] — que você mencionou como principal ponto de atenção no momento.\n\nA proposta está estruturada em [X etapas], com início previsto para [data/semana].\n\nFico à disposição para esclarecer qualquer ponto. Qual seria o melhor horário para uma conversa rápida na [dia da semana]?`,
+    t3: `[Nome], só um segundo.\n\nVocê mencionou que [dor/problema específico] está impactando direto o resultado agora. A gente tem [1 vaga / 2 vagas] abertas para início em [mês] — e esse parece ser exatamente o seu momento.\n\nSe fizer sentido avançar, posso garantir sua vaga hoje. Caso contrário, tudo bem — próxima turma é em [mês seguinte].\n\nFaz sentido conversarmos essa semana?`
+  };
+  function cp(btn, id) {
+    navigator.clipboard.writeText(raw[id]).then(() => {
+      const orig = btn.innerHTML;
+      btn.textContent = '✅ Copiado!';
+      setTimeout(() => btn.innerHTML = orig, 2000);
+    });
+  }
+</script>
+</body>
+</html>
